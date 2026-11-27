@@ -300,9 +300,16 @@ def on_page_content(html, page, config, files):  # noqa: ARG001
         '</summary><div class="page-versions-panel">'
         f'<nav aria-label="Page versions">{controls}</nav></div></details>'
     )
-    heading = re.search(r"</h1\s*>", html, flags=re.IGNORECASE)
-    position = heading.end() if heading else 0
-    html = html[:position] + widget + html[position:]
+    heading = re.search(
+        r"<h1\b[^>]*>.*?</h1\s*>", html, flags=re.IGNORECASE | re.DOTALL
+    )
+    if heading:
+        title_row = (
+            f'<div class="page-title-row">{heading.group()}{widget}</div>'
+        )
+        html = html[: heading.start()] + title_row + html[heading.end() :]
+    else:
+        html = widget + html
     if reading is None:
         html += (
             f'<div data-comparison-output data-manifest="{url(manifest)}">'

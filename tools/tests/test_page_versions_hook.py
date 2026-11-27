@@ -264,7 +264,7 @@ class PageVersionsTest(unittest.TestCase):
             self.build()
 
     def test_reading_and_comparison_controls(self):
-        """Keep reading and comparison controls below the heading."""
+        """Keep normal-size version controls beside the original heading."""
         self.git("tag", "v2026-01-01")
         files = self.build()
         for file in files:
@@ -277,9 +277,10 @@ class PageVersionsTest(unittest.TestCase):
                 files,
             )
             with self.subTest(page=file.src_uri):
-                self.assertGreater(
-                    html.index('<details class="page-versions">'),
-                    html.index("</h1>"),
+                self.assertIn(
+                    '<div class="page-title-row"><h1>Process</h1>'
+                    '<details class="page-versions">',
+                    html,
                 )
                 self.assertNotIn('<details class="page-versions" open', html)
                 self.assertIn('aria-label="Read version"', html)
@@ -299,6 +300,43 @@ class PageVersionsTest(unittest.TestCase):
             hook.on_page_content("unchanged", other, self.config, files),
             "unchanged",
         )
+
+    def test_inline_badge_preserves_heading_markup(self):
+        """Preserve heading links and keep dropdowns outside the h1."""
+        files = self.build()
+        file = files.get_file_from_path(SOURCE)
+        heading = (
+            '<h1 id="process">BEP <em>Process</em>'
+            '<a href="#process">¶</a></h1>'
+        )
+        html = hook.on_page_content(
+            heading + "<p>Document body</p>",
+            SimpleNamespace(file=file),
+            self.config,
+            files,
+        )
+        self.assertIn(
+            '<div class="page-title-row">'
+            + heading
+            + '<details class="page-versions">',
+            html,
+        )
+        self.assertEqual(html.count(heading), 1)
+        self.assertIn("</details></div><p>Document body</p>", html)
+
+    def test_badge_without_heading_keeps_body(self):
+        """Keep pages without explicit headings readable."""
+        files = self.build()
+        file = files.get_file_from_path(SOURCE)
+        html = hook.on_page_content(
+            "<p>Document body</p>",
+            SimpleNamespace(file=file),
+            self.config,
+            files,
+        )
+        self.assertTrue(html.startswith('<details class="page-versions">'))
+        self.assertTrue(html.endswith("<p>Document body</p>"))
+        self.assertNotIn("page-title-row", html)
 
     def test_tag_watch_does_not_watch_objects_recursively(self):
         """Watch reference changes without recursively watching Git objects."""

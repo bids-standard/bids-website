@@ -73,7 +73,7 @@ Tag push rebuild behavior must also be checked against the project's
 -   Keep the normal current document as the default reading view. Identify
     uncommitted local page edits as a working copy.
 
--   Show the compact version badge below the heading. Clicking it exposes a
+-   Show the compact version badge beside the heading. Clicking it exposes a
     single version selector for reading. Compare reveals baseline and
     comparison selectors plus the Compare button.
 
