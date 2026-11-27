@@ -187,8 +187,9 @@
   }
 
   function versionLinks(entry, name) {
-    return '<a href="' + escapeHtml(entry.url) + '">Read ' + name + '</a> · ' +
-      '<a href="' + escapeHtml(entry.commit_url) + '">Commit ' + escapeHtml(entry.commit.slice(0, 8)) + '</a>';
+    return '<span class="page-comparison-revision">' + name + ': ' +
+      '<a href="' + escapeHtml(entry.source_url) + '">' + escapeHtml(entry.tag || "Current") + '</a> · ' +
+      '<a href="' + escapeHtml(entry.commit_url) + '">Commit ' + escapeHtml(entry.commit.slice(0, 8)) + '</a></span>';
   }
 
   async function loadComparison(output) {
@@ -208,8 +209,9 @@
       var summary = article.querySelector(".page-versions > summary");
       summary.innerHTML = '<span>Version · </span><span class="page-version-ref">' + escapeHtml(before.display_ref) +
         '</span><span aria-hidden="true">→</span><span class="page-version-ref">' + escapeHtml(after.display_ref) + '</span>';
-      output.innerHTML = renderComparison(before, after, manifest.path) + '<p>' +
-        versionLinks(before, "baseline") + ' · ' + versionLinks(after, "comparison") + '</p>';
+      output.innerHTML = '<nav class="page-comparison-revisions" aria-label="Compared revisions">' +
+        versionLinks(before, "Baseline") + versionLinks(after, "Comparison") + '</nav>' +
+        renderComparison(before, after, manifest.path);
     } catch (error) {
       output.setAttribute("role", "alert");
       output.textContent = error.message;

@@ -82,6 +82,14 @@
   display: none;
 }
 /* Diff colors follow the site's theme independently of browser extensions. */
+.page-comparison-revisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-bottom: .8rem;
+  font-size: .65rem;
+}
+.page-comparison-revision { overflow-wrap: anywhere; }
 .page-diff {
   --diff-bg: #ffffff;
   --diff-fg: #1f2328;

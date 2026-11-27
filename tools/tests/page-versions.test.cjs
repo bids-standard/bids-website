@@ -112,8 +112,8 @@ test('manifest loading renders selected revisions, and reports unavailable data'
     }});
     let initialize;
     const versions = [
-      {id: 'current', label: 'Current', display_ref: '1234abcd', source: 'new\n', commit: 'a'.repeat(40), commit_url: '/commit/a', url: 'process.html'},
-      {id: 'v2026-01-01', label: 'v2026-01-01', display_ref: 'v2026-01-01', source: 'old\n', commit: 'b'.repeat(40), commit_url: '/commit/b', url: 'archive.html'}
+      {id: 'current', label: 'Current', display_ref: '1234abcd', source: 'new\n', commit: 'a'.repeat(40), commit_url: '/commit/a', source_url: '/blob/a/docs/process.md', url: 'process.html'},
+      {id: 'v2026-01-01', tag: 'v2026-01-01', label: 'v2026-01-01', display_ref: 'v2026-01-01', source: 'old\n', commit: 'b'.repeat(40), commit_url: '/commit/b', source_url: '/blob/b/docs/process.md', url: 'archive.html'}
     ];
     vm.runInNewContext(fs.readFileSync('docs/javascripts/page-versions.js', 'utf8'), {
       document: {addEventListener() {}, querySelectorAll: () => [output]},
@@ -128,7 +128,11 @@ test('manifest loading renders selected revisions, and reports unavailable data'
       assert.equal(base.value, 'v2026-01-01');
       assert.equal(comparison.value, 'current');
       assert.match(output.innerHTML, /diff diff-split/);
-      assert.match(output.innerHTML, /Read baseline/);
+      assert.doesNotMatch(output.innerHTML, /Read baseline|Read comparison/);
+      assert.match(output.innerHTML, /href="\/blob\/b\/docs\/process.md">v2026-01-01<\/a>/);
+      assert.match(output.innerHTML, /href="\/commit\/b">Commit bbbbbbbb<\/a>/);
+      assert.match(output.innerHTML, /href="\/commit\/a">Commit aaaaaaaa<\/a>/);
+      assert.ok(output.innerHTML.indexOf('aria-label="Compared revisions"') < output.innerHTML.indexOf('class="page-diff"'));
       assert.match(summary.innerHTML, /v2026-01-01/);
       assert.match(summary.innerHTML, /1234abcd/);
     } else {
