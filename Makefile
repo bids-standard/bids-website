@@ -1,3 +1,5 @@
+# General
+
 all: update
 
 install: .venv node_modules
@@ -52,7 +54,8 @@ tmp/openneuro_data_growth.html: .venv
 	uv run tools/build/figure_data_openneuro.py
 
 
-# Linting
+# Linting & Others
+.PHONY: lint remark serve precommit
 
 lint: remark
 	tox
@@ -72,3 +75,6 @@ update_process_pages: .venv update_tags
 
 build-process-versions:
 	.venv/bin/python tools/build/generate_process_pages.py
+
+precommit: .venv
+	uv run pre-commit run --all-files
