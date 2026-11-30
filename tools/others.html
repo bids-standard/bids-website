@@ -2658,10 +2658,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#analysis" class="md-nav__link">
+  <a href="#dataset-discoverability" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Analysis
+        Dataset discoverability
       
     </span>
   </a>
@@ -4651,10 +4651,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#analysis" class="md-nav__link">
+  <a href="#dataset-discoverability" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Analysis
+        Dataset discoverability
       
     </span>
   </a>
@@ -4861,9 +4861,8 @@
 </tr>
 </tbody>
 </table>
-<h2 id="analysis"><a class="toclink" href="#analysis">Analysis</a><a class="headerlink" href="#analysis" title="Permanent link">&para;</a></h2>
-<p>These packages or toolboxes are <abbr title="Brain Imaging Data Structure">BIDS</abbr> "friendly" and contain functionalities
-that will make your life easeir if you work with <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets.</p>
+<h2 id="dataset-discoverability"><a class="toclink" href="#dataset-discoverability">Dataset discoverability</a><a class="headerlink" href="#dataset-discoverability" title="Permanent link">&para;</a></h2>
+<p>These tools are meant to help find <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets.</p>
 <table>
 <thead>
 <tr>
@@ -4875,46 +4874,28 @@ that will make your life easeir if you work with <abbr title="Brain Imaging Data
 </thead>
 <tbody>
 <tr>
-<td style="text-align: center;"><a href="http://neuroimage.usc.edu/brainstorm/">Brainstorm</a></td>
-<td style="text-align: left;">MATLAB <br></td>
-<td style="text-align: left;"><abbr title="Magnetoencephalography">MEG</abbr>/<abbr title="Electroencephalography">EEG</abbr> analysis package</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/brainstorm-tools/brainstorm3?style=plastic" /></td>
+<td style="text-align: center;"><a href="https://query.neurobagel.org/?node=All">neurobagel query</a></td>
+<td style="text-align: left;">website <br></td>
+<td style="text-align: left;">Neurobagel's query tool is a web interface for searching across a <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets based on various subject clinical-demographic and imaging parameters.</td>
+<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/neurobagel/query-tool?style=plastic" /></td>
 </tr>
 <tr>
-<td style="text-align: center;"><a href="https://eeglab.org/plugins/EEG-BIDS/">EEGLAB <abbr title="Electroencephalography">EEG</abbr>-<abbr title="Brain Imaging Data Structure">BIDS</abbr> plugin</a></td>
-<td style="text-align: left;">MATLAB <br></td>
-<td style="text-align: left;">EEGLAB plugin for importing and exporting <abbr title="Brain Imaging Data Structure">BIDS</abbr>-formatted experiments. Handles conversion from multiple data formats including EEGLAB .set files, EDF, BDF, and Brain Vision Exchange Format. Supports <abbr title="Electroencephalography">EEG</abbr>, <abbr title="Intracranial Electroencephalography">iEEG</abbr>, and <abbr title="Magnetoencephalography">MEG</abbr> data with export to NWB format for <abbr title="Intracranial Electroencephalography">iEEG</abbr> data.</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/sccn/EEG-BIDS?style=plastic" /></td>
+<td style="text-align: center;"><a href="https://bidseye.xyz/"><abbr title="Brain Imaging Data Structure">BIDS</abbr> Eye</a></td>
+<td style="text-align: left;">website <br></td>
+<td style="text-align: left;">Search Engine and database that automatically crawls large public neuroimaging data lakes, indexes the metadata and makes them easily searchable</td>
+<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/paul188/BIDS-Eye?style=plastic" /></td>
 </tr>
 <tr>
-<td style="text-align: center;"><a href="https://eegprep.org/">EEGPrep</a></td>
-<td style="text-align: left;">Python <br></td>
-<td style="text-align: left;">Python library to import and process <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets and output valid derivative <abbr title="Brain Imaging Data Structure">BIDS</abbr>. Implements the EEGLAB default pipeline in Python with Clean_rawdata and ICLabel for artifact removal, channel cleaning, and automated component classification. Made by the developers of EEGLAB.</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/sccn/eegprep?style=plastic" /></td>
+<td style="text-align: center;"><a href="https://registry.datalad.org/overview">Datalad registry</a></td>
+<td style="text-align: left;">website <br></td>
+<td style="text-align: left;">Can search among Public DataLad datasets on GitHub, GIN, etc including those that are <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets</td>
+<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/datalad/datalad-registry?style=plastic" /></td>
 </tr>
 <tr>
-<td style="text-align: center;"><a href="https://www.lead-dbs.org/">Lead-DBS</a></td>
-<td style="text-align: left;">MATLAB <br></td>
-<td style="text-align: left;">A toolbox facilitating Deep Brain Stimulation electrode reconstructions and computer simulations supports <abbr title="Brain Imaging Data Structure">BIDS</abbr> conversion and ingestion of <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets.</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/netstim/leaddbs?style=plastic" /></td>
-</tr>
-<tr>
-<td style="text-align: center;"><a href="https://github.com/vistalab/PRFmodel/wiki">PRFmodel</a></td>
-<td style="text-align: left;"></td>
-<td style="text-align: left;">a set of tools to fit population receptive field models to <abbr title="Brain Imaging Data Structure">BIDS</abbr> datasets</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/vistalab/PRFmodel?style=plastic" /></td>
-</tr>
-<tr>
-<td style="text-align: center;"><a href="https://mne.tools/mne-bids/stable/index.html">mne-bids</a></td>
-<td style="text-align: left;">Python <br></td>
-<td style="text-align: left;">collection of tools for converting magnetoencephalography (<abbr title="Magnetoencephalography">MEG</abbr>) data into <abbr title="Brain Imaging Data Structure">BIDS</abbr> format, as well as some helper functions for creating the folders and metadata needed for a <abbr title="Brain Imaging Data Structure">BIDS</abbr> dataset.</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mne-tools/mne-bids?style=plastic" /></td>
-</tr>
-<tr>
-<td style="text-align: center;"><a href="https://mne.tools/mne-bids-pipeline/stable/index.html">mne-bids-pipeline</a></td>
-<td style="text-align: left;">Python <br></td>
-<td style="text-align: left;">MNE-<abbr title="Brain Imaging Data Structure">BIDS</abbr>-Pipeline is a full-flegded processing pipeline for your <abbr title="Magnetoencephalography">MEG</abbr> and <abbr title="Electroencephalography">EEG</abbr> data. Under the hood, it uses MNE-Python.</td>
-<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io/github/last-commit/mne-tools/mne-bids-pipeline?style=plastic" /></td>
+<td style="text-align: center;"><a href="https://scigantic.com/explore?search=openneuro&amp;utm_source=bids-website">Scigantic</a></td>
+<td style="text-align: left;">website <br></td>
+<td style="text-align: left;">Catalog of public scientific datasets that includes 1,900+ OpenNeuro datasets. Search by text, read a summary of the files in each dataset, and open it in a hosted Jupyter notebook with the data mounted read-only.</td>
+<td style="text-align: center;"><img alt="Last commit" src="https://img.shields.io//last-commit/?style=plastic" /></td>
 </tr>
 </tbody>
 </table>
@@ -5006,7 +4987,7 @@ that will make your life easeir if you work with <abbr title="Brain Imaging Data
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 31, 2024 13:59:54 UTC">July 31, 2024</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 30, 2026 12:05:25 UTC">November 30, 2026</span>
   </span>
 
     
