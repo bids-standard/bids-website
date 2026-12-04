@@ -645,11 +645,11 @@ apps:
     ci: gh
     branch: master
     ds_type:
-    - raw
+    -   raw
     datatype:
-    - anat
-    - bold
-    - dwi
-    - asl
-    - fmap
+    -   anat
+    -   bold
+    -   dwi
+    -   asl
+    -   fmap
     description: a BIDS app to apply gradunwarp B1-inhomogeneity correction
