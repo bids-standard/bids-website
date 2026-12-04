@@ -638,3 +638,18 @@ apps:
     datatype:
     -   anat
     description: Automated defacing of anatomical MRI images using template-based registration, with age-specific templates for pediatric cohorts.
+
+-   gh: khanlab/gradcorrect
+    status: active
+    ghcr: khanlab/gradcorrect
+    ci: gh
+    branch: master
+    ds_type:
+    - raw
+    datatype:
+    - anat
+    - bold
+    - dwi
+    - asl
+    - fmap
+    description: a BIDS app to apply gradunwarp B1-inhomogeneity correction
