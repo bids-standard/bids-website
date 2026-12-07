@@ -56,13 +56,13 @@ html {
 
 .page-toc > summary {
   cursor: pointer;
-  padding: .5rem .25rem;
-  font-size: .7rem;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.7rem;
   font-weight: 700;
 }
 
 .page-toc .md-nav__list {
-  margin-top: .4rem;
+  margin-top: 0.4rem;
 }
 
 @media screen and (min-width: 60em) {
@@ -71,7 +71,7 @@ html {
   }
 
   .md-sidebar--secondary:has(.page-toc:not([open])) .md-sidebar__inner {
-    padding-inline: .25rem;
+    padding-inline: 0.25rem;
   }
 
   .md-sidebar--secondary .page-toc:not([open]) > summary {
