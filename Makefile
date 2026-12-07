@@ -71,10 +71,10 @@ update_tags:
 	git fetch origin --tags
 
 update_process_pages: .venv update_tags
-	.venv/bin/python tools/build/generate_process_pages.py
+	uv run tools/build/generate_process_pages.py
 
 build-process-versions:
-	.venv/bin/python tools/build/generate_process_pages.py
+	uv run tools/build/generate_process_pages.py
 
 precommit: .venv
 	uv run pre-commit run --all-files
