@@ -265,7 +265,9 @@ copyright:
 
 extra:
   page_versions:
-    extensions/process.md:
+    extensions/process:
+      tag_pattern: "v????-??-??"
+    collaboration/governance:
       tag_pattern: "v????-??-??"
   generator: false
   social:
