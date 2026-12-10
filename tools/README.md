@@ -11,6 +11,63 @@ pip install --editable tools[dev]
 ```
 The editable install is required to be able to use relative path to the `/data` folder.
 
+## Build BEP process versions locally
+
+Prepare the process-version Markdown and metadata from local Git tags:
+
+```sh
+make build-process-versions
+```
+
+Inputs are written to `tmp/process-versions/` for MkDocs. This command uses
+the existing `.venv` without fetching tags, rendering the site, or serving it.
+
+`make update` includes `update_process_pages`, which depends on `update_tags`:
+
+```sh
+make update_tags            # git fetch origin --tags
+make update_process_pages   # fetch tags, then prepare process-version inputs
+```
+
+To add a release, tag a committed process revision and rebuild:
+
+```sh
+git tag -a v2026-11-27 -m "BEP process update"
+make build-process-versions
+```
+
+Commit page edits before tagging; uncommitted page edits appear only in the
+Current working copy. Only valid `vYYYY-MM-DD` tags in the current checkout's
+history that contain `docs/extensions/process.md` appear.
+
+To render the prepared inputs as part of the full site:
+
+```sh
+.venv/bin/mkdocs build
+```
+
+To preview separately:
+
+```sh
+.venv/bin/mkdocs serve -a localhost:8000
+```
+
+Open <http://localhost:8000/extensions/process.html>. Click the version badge
+to read a version or choose Compare for a Split/Unified diff. The preview
+watches local tag and page changes. Source and Commit links resolve on GitHub
+once those commits are pushed.
+
+The newest dated release is the default comparison target. Current remains
+available even when a tag points to the same commit. With no matching tags,
+Current is still readable and comparable.
+
+To run the versioning tests:
+
+```sh
+.venv/bin/python -m unittest discover -s tools/tests -p test_page_versions_hook.py
+node --test tools/tests/page-versions.test.cjs
+```
+
 ## Update the Gantt chart of completed BEPs
 
 There are two ways of creating Gantt charts for a BIDS timeline.

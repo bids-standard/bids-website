@@ -7,6 +7,7 @@ hooks:
   # Auto-populate bep{NNN}.md redirects for BEPs listed in data/beps/beps.yml.
   # Manual entries in redirect_maps below always win.
   - tools/build/bep_redirects_hook.py
+  - tools/build/page_versions_hook.py
 
 plugins:
   - search
@@ -247,9 +248,11 @@ markdown_extensions:
 extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
   - javascripts/tablesort.js
+  - javascripts/page-versions.js
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/page-versions.css
 
 watch:
   - includes
@@ -261,6 +264,11 @@ copyright:
   href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
 
 extra:
+  page_versions:
+    extensions/process:
+      tag_pattern: "v????-??-??"
+    collaboration/governance:
+      tag_pattern: "v????-??-??"
   generator: false
   social:
     - icon: fontawesome/brands/x-twitter

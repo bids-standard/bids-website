@@ -7,7 +7,7 @@ install: .venv node_modules
 .venv:
 	uv sync --frozen
 
-update: update_from_spec update_contributors update_datasets_examples tmp_figures update_bep_pages
+update: update_from_spec update_contributors update_datasets_examples tmp_figures update_bep_pages update_process_pages
 
 node_modules:
 	npm install
@@ -65,6 +65,16 @@ remark: node_modules
 
 serve: update
 	uv run mkdocs serve -a localhost:8080
+
+.PHONY: update_tags update_process_pages build-process-versions
+update_tags:
+	git fetch origin --tags
+
+update_process_pages: .venv update_tags
+	uv run tools/build/generate_process_pages.py
+
+build-process-versions:
+	uv run tools/build/generate_process_pages.py
 
 precommit: .venv
 	uv run pre-commit run --all-files
