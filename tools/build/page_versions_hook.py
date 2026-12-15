@@ -6,6 +6,7 @@ import re
 import subprocess
 from datetime import date
 from html import escape
+from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
@@ -39,10 +40,10 @@ def _releases(source, pattern, head):
     releases = []
     tags = _git("tag", "--list", pattern).stdout.splitlines()
     for tag in sorted(tags, reverse=True):
-        if not re.fullmatch(r"v\d{4}-\d{2}-\d{2}", tag):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", tag):
             continue
         try:
-            date.fromisoformat(tag[1:])
+            date.fromisoformat(tag)
         except ValueError:
             _LOG.warning("Skipping invalid release date: %s", tag)
             continue
@@ -129,7 +130,7 @@ def on_files(files, config):
             raise PluginError(
                 f"page_versions.{source} must contain a tag_pattern setting"
             )
-        pattern = options.get("tag_pattern", "v????-??-??")
+        pattern = options.get("tag_pattern", "????-??-??")
         if not isinstance(pattern, str):
             raise PluginError(
                 f"page_versions.{source}.tag_pattern must be a string"
@@ -180,6 +181,8 @@ def on_files(files, config):
                     "source": content,
                 }
             )
+        for newer, older in pairwise(entries[1:]):
+            newer["unchanged"] = newer["source"] == older["source"]
         comparison = _prepared_file(
             config,
             f"{stem}-compare.md",
@@ -231,10 +234,14 @@ def on_page_content(html, page, config, files):  # noqa: ARG001
     target = (
         reading
         if reading and reading["id"] != "current"
-        else entries[min(1, len(entries) - 1)]
+        else next(
+            (entry for entry in entries[1:] if not entry.get("unchanged")),
+            entries[0],
+        )
     )
     reader_options = "".join(
         f'<option value="{url(entry["file"])}"'
+        f"{' hidden' if entry.get('unchanged') else ''}"
         f"{' selected' if entry is selected else ''}>"
         f"{escape(entry['label'])}</option>"
         for entry in entries
@@ -246,6 +253,7 @@ def on_page_content(html, page, config, files):  # noqa: ARG001
     ):
         options = "".join(
             f'<option value="{escape(entry["id"], quote=True)}"'
+            f"{' hidden' if entry.get('unchanged') else ''}"
             f"{' selected' if entry['id'] == active else ''}>"
             f"{escape(entry['label'])}</option>"
             for entry in entries
@@ -273,12 +281,7 @@ def on_page_content(html, page, config, files):  # noqa: ARG001
             "Cancel</button>"
         )
     controls += "</form>"
-    if reading is None:
-        controls += (
-            f'<a class="md-button" href="{url(entries[0]["file"])}">'
-            "Exit comparison</a>"
-        )
-    else:
+    if reading is not None:
         if reading["tag"]:
             controls += (
                 f'<p role="note">Reading {escape(reading["tag"])}. '
@@ -300,6 +303,13 @@ def on_page_content(html, page, config, files):  # noqa: ARG001
         '</summary><div class="page-versions-panel">'
         f'<nav aria-label="Page versions">{controls}</nav></div></details>'
     )
+    if reading is None:
+        widget = (
+            f'<div class="page-versions-with-exit">{widget}'
+            '<a class="page-versions-exit" aria-label="Exit comparison" '
+            f'title="Exit comparison" href="{url(entries[0]["file"])}">'
+            '<span aria-hidden="true">&times;</span></a></div>'
+        )
     heading = re.search(
         r"<h1\b[^>]*>.*?</h1\s*>", html, flags=re.IGNORECASE | re.DOTALL
     )

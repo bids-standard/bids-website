@@ -86,6 +86,48 @@
   outline: 2px solid var(--md-accent-fg-color);
   outline-offset: 2px;
 }
+.page-versions-with-exit {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 0 1.2rem;
+}
+.page-title-row > .page-versions-with-exit {
+  margin: 0;
+}
+.page-title-row > .page-versions-with-exit:has(> details[open]) {
+  flex: 1 1 22rem;
+}
+.md-typeset .page-versions-with-exit > details.page-versions {
+  width: 100%;
+  margin: 0;
+}
+.md-typeset .page-versions-with-exit > details.page-versions > summary {
+  width: 100%;
+  padding-inline-end: 2rem;
+}
+.md-typeset .page-versions-exit {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.7rem;
+  border-start-end-radius: 2rem;
+  border-end-end-radius: 2rem;
+  color: var(--md-default-fg-color);
+  font-size: 1rem;
+  line-height: 1;
+}
+.md-typeset .page-versions-exit:hover {
+  color: var(--md-accent-fg-color);
+}
+.md-typeset .page-versions-exit:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
 .page-version-ref {
   font-family: var(--md-code-font-family);
   font-weight: 600;

@@ -1,6 +1,6 @@
 # BEP process versioning plan
 
-Use date tags such as `v2026-01-01`. Local builds discover unpushed tags,
+Use date tags such as `2026-01-01`. Local builds discover unpushed tags,
 generate a rendered process page per release, and store release metadata
 outside `mkdocs.yml`. The browser renders the selected comparison. RTD tag
 fetching and publication automation remain the next phase.
@@ -21,7 +21,7 @@ fetching and publication automation remain the next phase.
 ## Local operation
 
 ```sh
-git tag -a v2026-11-27 -m "BEP process update"
+git tag -a 2026-11-27 -m "BEP process update"
 make build-process-versions
 ```
 
@@ -47,7 +47,7 @@ commands are in `tools/README.md`.
 
 1.  Validate real calendar dates and select eligible tags reachable from the
     build commit that contain `docs/extensions/process.md`. Sort by the date
-    in the tag name. Initially reserve `vYYYY-MM-DD` for BEP process releases;
+    in the tag name. Initially reserve `YYYY-MM-DD` for BEP process releases;
     multiple releases per day need a suffix convention.
 
 1.  Resolve each tag to its full commit SHA, including annotated tags, using
@@ -115,8 +115,8 @@ Tag push rebuild behavior must also be checked against the project's
 For later RTD publication, after committing the approved process change:
 
 ```sh
-git tag v2026-11-27
-git push origin v2026-11-27
+git tag 2026-11-27
+git push origin 2026-11-27
 ```
 
 The planned build discovers the release without a version-list edit.

@@ -32,12 +32,12 @@ make update_process_pages   # fetch tags, then prepare process-version inputs
 To add a release, tag a committed process revision and rebuild:
 
 ```sh
-git tag -a v2026-11-27 -m "BEP process update"
+git tag -a 2026-11-27 -m "BEP process update"
 make build-process-versions
 ```
 
 Commit page edits before tagging; uncommitted page edits appear only in the
-Current working copy. Only valid `vYYYY-MM-DD` tags in the current checkout's
+Current working copy. Only valid `YYYY-MM-DD` tags in the current checkout's
 history that contain `docs/extensions/process.md` appear.
 
 To render the prepared inputs as part of the full site:

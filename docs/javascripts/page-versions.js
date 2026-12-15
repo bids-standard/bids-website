@@ -198,14 +198,15 @@
       if (!response.ok) throw new Error("Could not load versions. Reload to try again.");
       var manifest = await response.json();
       var params = new URLSearchParams(window.location.search);
+      var article = output.closest("article");
+      var comparison = article.querySelector('select[name="compare"]');
       var beforeId = params.get("base") || "current";
-      var afterId = params.get("compare") || manifest.versions[Math.min(1, manifest.versions.length - 1)].id;
+      var afterId = params.get("compare") || comparison.value;
       var before = manifest.versions.find(function (entry) { return entry.id === beforeId; });
       var after = manifest.versions.find(function (entry) { return entry.id === afterId; });
       if (!before || !after) throw new Error("The selected version is unavailable. Choose another version above.");
-      var article = output.closest("article");
       article.querySelector('select[name="base"]').value = before.id;
-      article.querySelector('select[name="compare"]').value = after.id;
+      comparison.value = after.id;
       var summary = article.querySelector(".page-versions > summary");
       summary.innerHTML = '<span>Version · </span><span class="page-version-ref">' + escapeHtml(before.display_ref) +
         '</span><span aria-hidden="true">→</span><span class="page-version-ref">' + escapeHtml(after.display_ref) + '</span>';

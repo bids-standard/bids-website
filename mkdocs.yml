@@ -266,7 +266,9 @@ copyright:
 extra:
   page_versions:
     extensions/process.md:
-      tag_pattern: "v????-??-??"
+      tag_pattern: "????-??-??"
+    collaboration/governance.md:
+      tag_pattern: "????-??-??"
   generator: false
   social:
     - icon: fontawesome/brands/x-twitter

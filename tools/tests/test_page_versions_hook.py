@@ -50,7 +50,7 @@ class PageVersionsTest(unittest.TestCase):
                 "repo_url": "https://github.com/example/site/tree/main",
                 "use_directory_urls": False,
                 "extra": {
-                    "page_versions": {SOURCE: {"tag_pattern": "v????-??-??"}}
+                    "page_versions": {SOURCE: {"tag_pattern": "????-??-??"}}
                 },
             }
         )
@@ -109,6 +109,8 @@ class PageVersionsTest(unittest.TestCase):
     def test_no_date_tags_keeps_current_readable(self):
         """Keep current readable when no date release exists."""
         self.git("tag", "2025-02")
+        self.git("tag", "v2026-01-01")
+        self.config["extra"]["page_versions"][SOURCE]["tag_pattern"] = "*"
         files = self.build()
         data = self.manifest(files)
         self.assertEqual(len(files), 3)
@@ -118,18 +120,18 @@ class PageVersionsTest(unittest.TestCase):
 
     def test_local_tags_sorted_and_annotated_tags_peeled(self):
         """Discover local tags and peel annotated tags to their commits."""
-        self.git("tag", "-a", "v2026-01-02", "-m", "Approved process")
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "-a", "2026-01-02", "-m", "Approved process")
+        self.git("tag", "2026-01-01")
         files = self.build()
         versions = self.manifest(files)["versions"]
         self.assertEqual(
             [entry["id"] for entry in versions],
-            ["current", "v2026-01-02", "v2026-01-01"],
+            ["current", "2026-01-02", "2026-01-01"],
         )
         self.assertEqual(len(files), 5)
         self.assertEqual(versions[0]["commit"], versions[1]["commit"])
         self.assertNotEqual(
-            self.git("rev-parse", "refs/tags/v2026-01-02"),
+            self.git("rev-parse", "refs/tags/2026-01-02"),
             versions[1]["commit"],
         )
         self.assertTrue(
@@ -138,23 +140,45 @@ class PageVersionsTest(unittest.TestCase):
         self.assertIn(
             "/blob/" + self.head + "/docs/", versions[1]["source_url"]
         )
-        self.assertEqual(
-            versions[1]["url"], "process-version-v2026-01-02.html"
-        )
+        self.assertEqual(versions[1]["url"], "process-version-2026-01-02.html")
         self.assertIn("Original wording", versions[1]["source"])
 
     def test_rebuild_sees_new_unpushed_tag(self):
         """Refresh discovery after local tag creation and deletion."""
         self.assertEqual(len(self.manifest(self.build())["versions"]), 1)
-        self.git("tag", "v2026-03-01")
+        self.git("tag", "2026-03-01")
         self.assertEqual(len(self.manifest(self.build())["versions"]), 2)
-        self.git("tag", "-d", "v2026-03-01")
+        self.git("tag", "-d", "2026-03-01")
         self.assertEqual(len(self.manifest(self.build())["versions"]), 1)
+
+    def test_dropdowns_hide_tags_without_page_changes(self):
+        """Hide duplicate snapshots while keeping their archive links valid."""
+        self.git("tag", "2026-01-01")
+        self.page.write_text("# BEP process\n\nUpdated wording.\n")
+        self.commit("Update process")
+        self.git("tag", "2026-01-02")
+        (self.root / "README.md").write_text("Unrelated change\n")
+        self.commit("Update README")
+        self.git("tag", "2026-01-03")
+        files = self.build()
+        file = files.get_file_from_path(SOURCE)
+        html = hook.on_page_content(
+            "<h1>Process</h1>", SimpleNamespace(file=file), self.config, files
+        )
+        self.assertIn('value="process-version-2026-01-03.html" hidden', html)
+        self.assertEqual(html.count('value="2026-01-03" hidden'), 2)
+        self.assertIn('value="2026-01-02" selected', html)
+        self.assertIn('value="2026-01-01">', html)
+        archive = "extensions/process-version-2026-01-03.md"
+        self.assertIsNotNone(files.get_file_from_path(archive))
+        unchanged = self.manifest(files)["versions"][1]
+        self.assertEqual(unchanged["id"], "2026-01-03")
+        self.assertTrue(unchanged["unchanged"])
 
     def test_output_grows_per_release_not_per_pair(self):
         """Emit one archive per release and a shared comparison page."""
         for day in range(1, 13):
-            self.git("tag", f"v2026-01-{day:02}")
+            self.git("tag", f"2026-01-{day:02}")
         files = self.build()
         self.assertEqual(len(files), 15)
         self.assertEqual(len(self.manifest(files)["versions"]), 13)
@@ -163,7 +187,7 @@ class PageVersionsTest(unittest.TestCase):
 
     def test_prepare_writes_inputs_without_building_site(self):
         """Prepare Markdown and metadata without rendering the website."""
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         files = hook.prepare_process_pages(self.config)
         self.assertEqual(len(files), 3)
         self.assertFalse(Path(self.config.site_dir).exists())
@@ -177,7 +201,7 @@ class PageVersionsTest(unittest.TestCase):
 
     def test_prepare_reuses_unchanged_inputs_and_refreshes_manifest(self):
         """Keep repeated preparation stable and exclude deleted tags."""
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         files = hook.prepare_process_pages(self.config)
         timestamps = {
             file.abs_src_path: Path(file.abs_src_path).stat().st_mtime_ns
@@ -186,23 +210,23 @@ class PageVersionsTest(unittest.TestCase):
         hook.prepare_process_pages(self.config)
         for path, timestamp in timestamps.items():
             self.assertEqual(Path(path).stat().st_mtime_ns, timestamp)
-        self.git("tag", "-d", "v2026-01-01")
+        self.git("tag", "-d", "2026-01-01")
         hook.prepare_process_pages(self.config)
         files = self.build()
         self.assertEqual(len(self.manifest(files)["versions"]), 1)
         self.assertIsNone(
             files.get_file_from_path(
-                "extensions/process-version-v2026-01-01.md"
+                "extensions/process-version-2026-01-01.md"
             )
         )
 
     def test_invalid_dates_and_other_branches_skipped(self):
         """Exclude invalid dates and releases outside the current history."""
-        self.git("tag", "v2026-02-30")
+        self.git("tag", "2026-02-30")
         self.git("checkout", "-b", "other")
         self.page.write_text("# Another branch\n")
         self.commit("Other process")
-        self.git("tag", "v2026-12-01")
+        self.git("tag", "2026-12-01")
         self.git("checkout", "main")
         with self.assertLogs(
             "mkdocs.hooks.page_versions", level="WARNING"
@@ -215,7 +239,7 @@ class PageVersionsTest(unittest.TestCase):
         """Skip tags that do not contain the opted-in document."""
         self.git("rm", "docs/" + SOURCE)
         self.git("commit", "-m", "Remove page")
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         self.page.parent.mkdir(parents=True, exist_ok=True)
         self.page.write_text("# Reintroduced page\n")
         self.commit("Restore page")
@@ -228,7 +252,7 @@ class PageVersionsTest(unittest.TestCase):
 
     def test_working_copy_distinguished_from_commit(self):
         """Keep uncommitted text separate from tagged content."""
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         self.page.write_text("# BEP process\n\nUncommitted change.\n")
         versions = self.manifest(self.build())["versions"]
         self.assertTrue(versions[0]["working_copy"])
@@ -246,11 +270,11 @@ class PageVersionsTest(unittest.TestCase):
             '    --8<-- "template.yml"\n    ```\n'
         )
         self.commit("Include template")
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         template.write_text("name: new\n")
         self.commit("Update template")
         archive = self.build().get_file_from_path(
-            "extensions/process-version-v2026-01-01.md"
+            "extensions/process-version-2026-01-01.md"
         )
         self.assertIn("    name: old", archive.content_string)
         self.assertNotIn("name: new", archive.content_string)
@@ -259,13 +283,13 @@ class PageVersionsTest(unittest.TestCase):
         """Report a missing include rather than publish incomplete history."""
         self.page.write_text('# BEP process\n\n--8<-- "missing.yml"\n')
         self.commit("Broken historical include")
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         with self.assertRaisesRegex(PluginError, "missing.yml"):
             self.build()
 
     def test_reading_and_comparison_controls(self):
         """Keep normal-size version controls beside the original heading."""
-        self.git("tag", "v2026-01-01")
+        self.git("tag", "2026-01-01")
         files = self.build()
         for file in files:
             if not file.src_uri.endswith(".md"):
@@ -278,10 +302,9 @@ class PageVersionsTest(unittest.TestCase):
             )
             with self.subTest(page=file.src_uri):
                 self.assertIn(
-                    '<div class="page-title-row"><h1>Process</h1>'
-                    '<details class="page-versions">',
-                    html,
+                    '<div class="page-title-row"><h1>Process</h1>', html
                 )
+                self.assertIn('<details class="page-versions">', html)
                 self.assertNotIn('<details class="page-versions" open', html)
                 self.assertIn('aria-label="Read version"', html)
                 self.assertIn('aria-label="Baseline version"', html)
@@ -289,8 +312,15 @@ class PageVersionsTest(unittest.TestCase):
                 self.assertIn('type="submit">Compare</button>', html)
                 if file.src_uri.endswith("-compare.md"):
                     self.assertIn("data-comparison-output", html)
-                    self.assertIn("Exit comparison", html)
+                    self.assertIn(
+                        '</details><a class="page-versions-exit" '
+                        'aria-label="Exit comparison" title="Exit comparison" '
+                        'href="process.html">'
+                        '<span aria-hidden="true">&times;</span>',
+                        html,
+                    )
                 else:
+                    self.assertNotIn("page-versions-exit", html)
                     self.assertIn('action="process-compare.html" hidden', html)
                     self.assertIn("data-read-version", html)
                     self.assertIn("data-open-comparison", html)

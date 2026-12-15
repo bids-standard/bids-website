@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const {changes, diffRows, renderComparison} = require('../../docs/javascripts/page-versions.js');
 
-function version(source, label = 'v2026-01-01') { return {source, label}; }
+function version(source, label = '2026-01-01') { return {source, label}; }
 
 test('diff operations reconstruct both original inputs, including repeats', () => {
   for (const [before, after] of [
@@ -97,13 +97,13 @@ test('reading navigation, comparison controls and mode toggles work after naviga
 });
 
 test('manifest loading renders selected revisions, and reports unavailable data', async () => {
-  for (const scenario of ['success', 'missing-version', 'fetch-failure']) {
+  for (const scenario of ['success', 'default', 'missing-version', 'fetch-failure']) {
     const output = {
       dataset: {manifest: 'process-versions.json'},
       setAttribute(name, value) {this[name] = value;}
     };
     const base = {};
-    const comparison = {};
+    const comparison = {value: '2026-01-01'};
     const summary = {};
     output.closest = () => ({querySelector: query => {
       if (query === 'select[name="base"]') return base;
@@ -113,28 +113,35 @@ test('manifest loading renders selected revisions, and reports unavailable data'
     let initialize;
     const versions = [
       {id: 'current', label: 'Current', display_ref: '1234abcd', source: 'new\n', commit: 'a'.repeat(40), commit_url: '/commit/a', source_url: '/blob/a/docs/process.md', url: 'process.html'},
-      {id: 'v2026-01-01', tag: 'v2026-01-01', label: 'v2026-01-01', display_ref: 'v2026-01-01', source: 'old\n', commit: 'b'.repeat(40), commit_url: '/commit/b', source_url: '/blob/b/docs/process.md', url: 'archive.html'}
+      {id: '2026-01-02', unchanged: true},
+      {id: '2026-01-01', tag: '2026-01-01', label: '2026-01-01', display_ref: '2026-01-01', source: 'old\n', commit: 'b'.repeat(40), commit_url: '/commit/b', source_url: '/blob/b/docs/process.md', url: 'archive.html'}
     ];
+    const search = {success: '?base=2026-01-01&compare=current', 'missing-version': '?base=missing'};
     vm.runInNewContext(fs.readFileSync('docs/javascripts/page-versions.js', 'utf8'), {
       document: {addEventListener() {}, querySelectorAll: () => [output]},
       document$: {subscribe(callback) {initialize = callback;}},
-      window: {location: {search: scenario === 'missing-version' ? '?base=missing' : '?base=v2026-01-01&compare=current'}},
+      window: {location: {search: search[scenario] || ''}},
       URLSearchParams,
       fetch: async () => ({ok: scenario !== 'fetch-failure', json: async () => ({path: 'process.md', versions})})
     });
     initialize();
     await new Promise(resolve => setImmediate(resolve));
     if (scenario === 'success') {
-      assert.equal(base.value, 'v2026-01-01');
+      assert.equal(base.value, '2026-01-01');
       assert.equal(comparison.value, 'current');
       assert.match(output.innerHTML, /diff diff-split/);
       assert.doesNotMatch(output.innerHTML, /Read baseline|Read comparison/);
-      assert.match(output.innerHTML, /href="\/blob\/b\/docs\/process.md">v2026-01-01<\/a>/);
+      assert.match(output.innerHTML, /href="\/blob\/b\/docs\/process.md">2026-01-01<\/a>/);
       assert.match(output.innerHTML, /href="\/commit\/b">Commit bbbbbbbb<\/a>/);
       assert.match(output.innerHTML, /href="\/commit\/a">Commit aaaaaaaa<\/a>/);
       assert.ok(output.innerHTML.indexOf('aria-label="Compared revisions"') < output.innerHTML.indexOf('class="page-diff"'));
-      assert.match(summary.innerHTML, /v2026-01-01/);
+      assert.match(summary.innerHTML, /2026-01-01/);
       assert.match(summary.innerHTML, /1234abcd/);
+    } else if (scenario === 'default') {
+      assert.equal(base.value, 'current');
+      assert.equal(comparison.value, '2026-01-01');
+      assert.match(output.innerHTML, /diff diff-split/);
+      assert.match(summary.innerHTML, /2026-01-01/);
     } else {
       assert.equal(output.role, 'alert');
       assert.match(output.textContent, scenario === 'missing-version' ? /unavailable/ : /Could not load/);
