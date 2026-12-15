@@ -287,6 +287,29 @@ class PageVersionsTest(unittest.TestCase):
         with self.assertRaisesRegex(PluginError, "missing.yml"):
             self.build()
 
+    def test_legacy_member_table_uses_tagged_data(self):
+        """Render the historical roster and retain the original diff source."""
+        roster = self.root / "data/steering.yml"
+        roster.parent.mkdir()
+        roster.write_text(
+            "- members:\n  - name: Past & Present\n    git: past\n"
+        )
+        include = "{% include members_table.html members=site.data.steering %}"
+        self.page.write_text(f"# BEP process\n\n{include}\n")
+        self.commit("Add legacy member table")
+        self.git("tag", "2026-01-01")
+        roster.write_text("- members:\n  - name: New member\n    git: new\n")
+        self.commit("Update members")
+
+        files = self.build()
+        archive = files.get_file_from_path(
+            "extensions/process-version-2026-01-01.md"
+        ).content_string
+        self.assertIn("<b>Past &amp; Present</b>", archive)
+        self.assertNotIn("New member", archive)
+        self.assertNotIn(include, archive)
+        self.assertIn(include, self.manifest(files)["versions"][1]["source"])
+
     def test_reading_and_comparison_controls(self):
         """Keep normal-size version controls beside the original heading."""
         self.git("tag", "2026-01-01")

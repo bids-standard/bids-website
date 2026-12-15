@@ -4,18 +4,20 @@ name: Build for gh-pages
 on:
     push:
         branches:
-        -   main
-        -   feature/process-page-versions
+        -   '**'
+        tags:
+        -   '**'
     pull_request:
+        branches:
+        -   main
 
 concurrency:
-    group: ${{ github.workflow }}-${{ github.event_name == 'push' && 'pages' || github.ref }}
+    group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
 # Force to use color
 env:
     FORCE_COLOR: true
-    MKDOCS_CONFIG: mkdocs.yml
 
 jobs:
     build:
@@ -43,24 +45,16 @@ jobs:
         -   name: Install dependencies and update content from submodules
             run: make all
 
-        -   name: Configure fork preview
-            if: github.repository == 'bendhouseart/bids-website'
-            run: |
-                cat > mkdocs.preview.yml <<EOF
-                INHERIT: mkdocs.yml
-                site_url: https://bendhouseart.github.io/bids-website/
-                repo_url: https://github.com/${GITHUB_REPOSITORY}/tree/${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}
-                EOF
-                rm docs/CNAME
-                echo "MKDOCS_CONFIG=mkdocs.preview.yml" >> "$GITHUB_ENV"
-
         -   name: Build site
-            run: uv run mkdocs build --config-file "$MKDOCS_CONFIG"
+            run: uv run mkdocs build
 
         -   name: Deploy pages
-            if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.repository == 'bendhouseart/bids-website')
+            if: >-
+                github.repository == 'bids-standard/bids-website'
+                && github.event_name == 'push'
+                && github.ref == 'refs/heads/main'
             run: |
                 git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
-                uv run mkdocs gh-deploy --force --config-file "$MKDOCS_CONFIG"
+                uv run mkdocs gh-deploy --force
             env:
                 GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

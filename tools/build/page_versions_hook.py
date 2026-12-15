@@ -11,13 +11,21 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 
+from jinja2 import Environment, FileSystemLoader
 from mkdocs.exceptions import PluginError
 from mkdocs.structure.files import File, Files, InclusionLevel
 from mkdocs.utils import get_relative_url
+from yaml import safe_load
 
 _ROOT = Path(__file__).resolve().parents[2]
 _PAGES = {}
 _LOG = logging.getLogger("mkdocs.hooks.page_versions")
+_MEMBER_TEMPLATES = Environment(
+    loader=FileSystemLoader(_ROOT / "templates"),
+    autoescape=True,
+    lstrip_blocks=True,
+    trim_blocks=True,
+)
 
 
 def _git(*args, optional=False):
@@ -76,8 +84,23 @@ def _expand_includes(raw, commit):
             indent + line for line in included.rstrip().splitlines()
         )
 
-    return re.sub(
+    expanded = re.sub(
         r'^([ \t]*)--8<-- "([^"\n]+)"[ \t]*$', expand, raw, flags=re.MULTILINE
+    )
+
+    def render_legacy_members(match):
+        # The Jekyll archive stores its rosters directly under data/.
+        path = f"data/{match[1]}.yml"
+        groups = safe_load(_git("show", f"{commit}:{path}").stdout)
+        template = _MEMBER_TEMPLATES.get_template("members_table_html.jinja")
+        return "\n".join(template.render(include=group) for group in groups)
+
+    return re.sub(
+        r"^\{% include members_table\.html "
+        r"members=site\.data\.([a-z_]+) %\}[ \t]*$",
+        render_legacy_members,
+        expanded,
+        flags=re.MULTILINE,
     )
 
 
