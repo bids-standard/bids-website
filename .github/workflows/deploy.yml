@@ -4,8 +4,12 @@ name: Build for gh-pages
 on:
     push:
         branches:
-        -   main
+        -   '**'
+        tags:
+        -   '**'
     pull_request:
+        branches:
+        -   main
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,6 +23,8 @@ jobs:
     build:
         name: Deploy docs
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
         steps:
         -   name: Checkout
             uses: actions/checkout@v7
@@ -43,10 +49,12 @@ jobs:
             run: uv run mkdocs build
 
         -   name: Deploy pages
-            if: github.event_name == 'push'
+            if: >-
+                github.repository == 'bids-standard/bids-website'
+                && github.event_name == 'push'
+                && github.ref == 'refs/heads/main'
             run: |
                 git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
                 uv run mkdocs gh-deploy --force
             env:
                 GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                GITHUB_REPOSITORY: bids-standard/bids-website
