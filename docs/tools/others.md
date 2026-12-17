@@ -25,6 +25,12 @@ These tools are meant to help find BIDS datasets.
 
 {{ MACROS___generate_tools_table(file="tools.yml", category="dataset discoverability") }}
 
+## Analysis
+
+These tools preprocess or analyze the data of BIDS datasets.
+
+{{ MACROS___generate_tools_table(file="tools.yml", category="analysis") }}
+
 ## Others
 
 {{ MACROS___generate_tools_table(file="tools.yml") }}

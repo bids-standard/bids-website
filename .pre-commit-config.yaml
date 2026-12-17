@@ -79,7 +79,7 @@ repos:
         additional_dependencies:
         -   linkml>=1.9
         -   ruamel.yaml
-        files: ^(data/.*\.ya?ml|schema/website_data\.yaml|tools/ci/validate_data\.py)$
+        files: ^(data/.*\.ya?ml|docs/tools/(others|converters)\.md|schema/website_data\.yaml|tools/ci/validate_data\.py|specification)$
         pass_filenames: false
 ci:
     autoupdate_commit_msg: 'chore: update pre-commit hooks'

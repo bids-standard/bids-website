@@ -20,7 +20,7 @@
         {%  set domain = "gitlab" %}
     {% endif %}
 {% endif %}
-{% if tool.category == category %}
+{% if (tool.category or none) == category %}
 | [{{ tool.name }}]({{ url }}) | {% for language in tool.language %} {{ language }} <br> {% endfor %} | {{ tool.description }} | ![Last commit](https://img.shields.io/{{ domain }}/last-commit/{{ repo_url }}?style=plastic) |
 {% endif %}
 {% endfor %}

@@ -1,6 +1,7 @@
 """Test the validation of the data files against the LinkML schema."""
 
 import importlib.util
+import shutil
 from pathlib import Path
 
 import pytest
@@ -28,13 +29,21 @@ def problems(tmp_path, schema, file, text):
     return validate_data.validate_file(file, schema, tmp_path)
 
 
-def test_datatypes_are_those_of_the_specification(schema):
-    datatypes = ROOT / "specification/src/schema/objects/datatypes.yaml"
-    if not datatypes.exists():
-        pytest.skip("the specification submodule is not checked out")
-    assert set(schema["$defs"]["Datatype"]["enum"]) == set(
-        validate_data.yaml.load(datatypes.read_text())
+def test_enums_agree_with_pages_and_specification(schema):
+    assert validate_data.check_enums(schema) == []
+
+
+def test_tool_category_without_a_table_is_reported(tmp_path, schema):
+    for file in ("docs/tools/converters.md", "data/tools/converters.yml"):
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / file, tmp_path / file)
+    page = (ROOT / "docs/tools/others.md").read_text()
+    (tmp_path / "docs/tools/others.md").write_text(
+        page.replace('category="analysis"', 'category="analyses"')
     )
+    messages = validate_data.check_enums(schema, tmp_path)
+    assert len(messages) == 1
+    assert "['analyses', 'analysis']" in messages[0]
 
 
 def test_every_data_file_has_a_model():

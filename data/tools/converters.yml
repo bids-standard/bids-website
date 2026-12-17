@@ -4,7 +4,7 @@
 #       repo_url: URL to repo
 #       status: active
 #       data_types:
-#        - MRI, EEG, MEG, iEEG, events, physio
+#        - MRI, EEG, MEG, iEEG, events, physiological
 #       expected_input:
 #       -  DICOM, PAR/REC, tsv
 #       distribution:
@@ -127,7 +127,7 @@
     -   MRI
     -   EEG
     -   MEG
-    -   physio
+    -   physiological
     expected_input:
     -   DICOM
     -   ???
@@ -157,7 +157,7 @@
     repo_url: https://github.com/bids-standard/bidsutils/tree/master/BIDSto3col
     status: active
     data_types:
-    -   TSV
+    -   BIDS
     expected_input:
     -   BIDS
     language:
@@ -392,7 +392,7 @@
     -   MEG
     -   EEG
     -   iEEG
-    -   NIRS
+    -   fNIRS
     expected_input:
     -   raw MEG for BIDS conversion
     -   raw EEG for BIDS conversion
