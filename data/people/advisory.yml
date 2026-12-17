@@ -98,9 +98,9 @@
     -   name: Mark Mikkelsen
         git: markmikkelsen
     -   name: William Clarke
-        git: william_clarke
+        git: wtclarke
     -   name: Martin Wilson
-        git: martin_wilson
+        git: martin3141
 
 # - title: BEP025 Medical Imaging Data Structure (MIDS)
 #   not included for now, as not merged into BIDS specification

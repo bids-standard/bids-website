@@ -258,7 +258,7 @@
     display: Atlases
     link: https://bids-specification.readthedocs.io/en/stable/derivatives/atlas.html
     content:
-    -   derivatives
+    -   derivative
     leads:
     -   given-names: James
         family-names: Kent

@@ -98,7 +98,7 @@
         supports multiple source data formats with plugins (e.g. employing dcm2niix,
         spec2nii or nibabel) and allows customization of the prior knowledge about your
         data (allowing for fully automatic CLI data conversion if you like).
-    GUI: yes
+    GUI: true
     license: GPL-3.0
 
 -   name: BIDSconvertR
@@ -203,7 +203,7 @@
     -   Bruker MRI scanner data
     language:
     -   Python
-    GUI: yes
+    GUI: true
     comment: For a preclinical Bruker MRI scanner
     license: GPL-3.0
 
@@ -382,7 +382,7 @@
     language:
     -   objective C
     comment: Horos plugin for BIDS output.
-    GUI: yes
+    GUI: true
     license: GPL-3.0
 
 -   name: MNE-BIDS
