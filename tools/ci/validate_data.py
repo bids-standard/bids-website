@@ -2,6 +2,8 @@
 
 Every YAML file under data/ has to be listed in TARGETS,
 so that a new file cannot be added without a model for it.
+The lists of values in the schema are compared with where they come from:
+the tables of the pages under docs/tools/, and the specification submodule.
 
 Run from anywhere (needs ``linkml`` and ``ruamel.yaml``)::
 
@@ -9,6 +11,7 @@ Run from anywhere (needs ``linkml`` and ``ruamel.yaml``)::
 """
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -104,10 +107,59 @@ def validate_file(
     return messages
 
 
+def check_enums(schema: dict, root: Path = ROOT) -> list[str]:
+    """Compare enums of the schema with the pages and the specification."""
+
+    def enum(name: str) -> set[str]:
+        return set(schema["$defs"][name]["enum"])
+
+    def difference(name: str, source: str, values: set[str]) -> list[str]:
+        if enum(name) == values:
+            return []
+        return [
+            f"{SCHEMA.name}: {name} differs from {source}: "
+            f"{sorted(enum(name) ^ values)}"
+        ]
+
+    messages = []
+
+    # a category of tools needs a table, or its tools are on no page
+    page = "docs/tools/others.md"
+    tables = set(re.findall(r'category="([^"]+)"', (root / page).read_text()))
+    messages += difference("ToolCategory", f"the tables of {page}", tables)
+
+    # an active converter needs a data type that has a table
+    page = "docs/tools/converters.md"
+    calls = re.findall(r"data_type=(.+?)\) }}", (root / page).read_text())
+    tables = {t for call in calls for t in re.findall(r'"([^"]+)"', call)}
+    messages += [
+        f"{page}: no ConverterDataType {t!r} in {SCHEMA.name}"
+        for t in sorted(tables - enum("ConverterDataType"))
+    ]
+    converters = yaml.load((root / "data/tools/converters.yml").read_text())
+    messages += [
+        f"tools/converters.yml [name: {c['name']}]: in no table of {page}, "
+        f"which has tables for {sorted(tables)}"
+        for c in converters
+        if c.get("status") == "active"
+        and not tables & set(c.get("data_types") or [])
+    ]
+
+    # datatypes are those of the specification, if it is checked out
+    source = "specification/src/schema/objects/datatypes.yaml"
+    if (root / source).exists():
+        datatypes = set(yaml.load((root / source).read_text()))
+        messages += difference("Datatype", source, datatypes)
+    else:
+        print(f"{source} not found: datatypes not compared with it")
+    return messages
+
+
 def main() -> int:
     schema = json_schema()
     files = data_files()
     messages = [m for f in files for m in validate_file(f, schema)]
+    messages += check_enums(schema)
     for message in messages:
         print(message)
     print(f"{len(files)} file(s) checked, {len(messages)} problem(s)")

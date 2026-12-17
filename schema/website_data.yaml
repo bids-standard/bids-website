@@ -33,7 +33,7 @@ enums:
             metadata:
             file format:
     # the datatypes of the specification (specification/src/schema/objects/datatypes.yaml);
-    # tools/tests/test_validate_data.py checks that the two lists agree
+    # tools/ci/validate_data.py checks that the two lists agree
     Datatype:
         permissible_values:
             anat:
@@ -52,6 +52,34 @@ enums:
             pet:
             phenotype:
             nirs:
+    # a table of docs/tools/others.md for each; a tool without category is under "Others"
+    ToolCategory:
+        permissible_values:
+            index and query:
+            file handling:
+            data annotation:
+            dataset discoverability:
+            analysis:
+    # docs/tools/converters.md has a table for some of them,
+    # and an active converter needs at least one of those
+    ConverterDataType:
+        permissible_values:
+            MRI:
+            MRS:
+            PET:
+            EEG:
+            MEG:
+            iEEG:
+            sEEG:
+            fNIRS:
+            ASL:
+            physiological:
+            behavioral:
+            events:
+            microephys:
+            computational model:
+            BIDS:
+            MISC:
     AppStatus:
         permissible_values:
             active:
@@ -327,6 +355,7 @@ classes:
                 range: ToolStatus
                 required: true
             data_types:
+                range: ConverterDataType
                 multivalued: true
                 required: true
                 minimum_cardinality: 1
@@ -354,6 +383,7 @@ classes:
             description:
                 required: true
             category:
+                range: ToolCategory
             repo_url:
                 range: Url
             url:
