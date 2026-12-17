@@ -82,9 +82,6 @@ repos:
         files: ^(data/.*\.ya?ml|schema/website_data\.yaml|tools/ci/validate_data\.py)$
         pass_filenames: false
 ci:
-    # needs a large environment (linkml); the "data" job of the Validation workflow runs it
-    skip:
-    -   validate-data
     autoupdate_commit_msg: 'chore: update pre-commit hooks'
     autoupdate_schedule: quarterly
     autofix_commit_msg: 'style: pre-commit fixes'
