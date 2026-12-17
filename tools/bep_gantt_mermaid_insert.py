@@ -32,7 +32,7 @@ def get_bep_timeline() -> pd.DataFrame:
     for bep in data:
         StartDoc = bep.get("google_doc_created")
         StartPR = bep.get("pull_request_created")
-        Finish = bep["pull_request_merged"]
+        Finish = bep.get("pull_request_merged")
 
         BEP = f"{bep['number']} - {bep['title']}  "
 

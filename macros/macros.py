@@ -62,9 +62,11 @@ def generate_beps_table(file: str, bep_type: str | None = None) -> str:
     input_file = WEBSITE_DATA_DIR / "beps" / file
     content = yaml.load(input_file)
     if bep_type == "draft":
-        content = [x for x in content if x["pull_request_created"] is None]
+        content = [x for x in content if x.get("pull_request_created") is None]
     elif bep_type in ("proposed", "activity"):
-        content = [x for x in content if x["pull_request_created"] is not None]
+        content = [
+            x for x in content if x.get("pull_request_created") is not None
+        ]
     env = return_jinja_env()
     if bep_type == "activity":
         template = env.get_template("beps_activity_table_md.jinja")
