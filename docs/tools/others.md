@@ -19,12 +19,11 @@ These tools make it easier to curate the metadata of your BIDS dataset.
 
 {{ MACROS___generate_tools_table(file="tools.yml", category="data annotation") }}
 
-## Analysis
+## Dataset discoverability
 
-These packages or toolboxes are BIDS "friendly" and contain functionalities
-that will make your life easeir if you work with BIDS datasets.
+These tools are meant to help find BIDS datasets.
 
-{{ MACROS___generate_tools_table(file="tools.yml", category="analysis") }}
+{{ MACROS___generate_tools_table(file="tools.yml", category="dataset discoverability") }}
 
 ## Others
 

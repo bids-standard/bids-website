@@ -12,14 +12,14 @@
     contribution: BIDS common derivatives BEP
 
 -   source: NSF OAC-1760950
-    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=1760950"
+    url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=1760950
     contribution: ' '
 
 -   source: NIMH 1R24MH117295
     url: https://reporter.nih.gov/project-details/9795271
     contribution: DANDI archive contributed development of Microscopy BEP
 
--   source: NIMH 2P41EB019936
+-   source: NIBIB 2P41EB019936
     url: https://reporter.nih.gov/project-details/10334133
     contribution: ReproNim project contributed various enhancements and fixes
 
@@ -28,7 +28,7 @@
     contribution: OpenNeuro archive contributed various enhancements and fixes
 
 -   source: NIMH 1ZIAMH002977-01
-    uyl: https://reporter.nih.gov/project-details/10489085
+    url: https://reporter.nih.gov/project-details/10489085
     contribution: OpenNeuroPET project contributed various enhancements and fixes
 
 -   source: NIMH 5R01MH126699-02
@@ -65,6 +65,6 @@
         collated initial group of people to push pilot BIDS development and promotion.'
 
 -   source: Laura and John Arnold Foundation
-    url: https://www.incf.org/
-    contribution: '[Neuroimaging Data Sharing Task Force](https://web.archive.org/web/20170813183704/http://wiki.incf.org/mediawiki/index.php/Neuroimaging_Task_Force)
-        collated initial group of people to push pilot BIDS development and promotion.'
+    url: https://www.arnoldventures.org/newsroom/laura-and-john-arnold-foundation-announces-3-8-million-grant-to-stanford-university-to-improve-the-quality-of-neuroscience-research
+    contribution: Grant to Stanford University for the [Stanford Center for Reproducible Neuroscience](https://reproducibility.stanford.edu/), where the
+        initial development of BIDS was led.
