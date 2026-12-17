@@ -70,17 +70,17 @@ jobs:
             run: python validate_apps.py
             working-directory: tools/ci
 
-    # validate the YAML files under data/ against the LinkML schema
+    # test the validation of the YAML files under data/ (pre-commit runs the validation itself)
     data:
         runs-on: ubuntu-latest
         steps:
         -   uses: actions/checkout@v7
+        -   name: Get the specification, for its list of datatypes
+            run: git submodule update --init --depth 1 specification
         -   uses: actions/setup-python@v6
             with:
                 python-version: 3.12
         -   name: Install dependencies
             run: python -m pip install linkml ruamel.yaml pytest
-        -   name: Validate data files
-            run: python tools/ci/validate_data.py
         -   name: Test the validation
             run: python -m pytest tools/tests/test_validate_data.py
