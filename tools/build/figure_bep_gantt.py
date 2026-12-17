@@ -41,7 +41,7 @@ def create_bep_timeline(bep_type: str) -> type[go.Figure]:
     for bep in reversed(data):
         StartDoc = bep.get("google_doc_created")
         StartPR = bep.get("pull_request_created")
-        Finish = bep["pull_request_merged"]
+        Finish = bep.get("pull_request_merged")
 
         display_name = bep.get("display") or bep.get("title")
         BEP = f"{bep['number']}-{display_name}"
@@ -123,17 +123,11 @@ def create_bep_timeline(bep_type: str) -> type[go.Figure]:
 
 def validate_bep_metadata(all_beps):
     for bep in all_beps:
-        for required_key in [
-            "title",
-            "google_doc_created",
-            "pull_request_created",
-            "pull_request_merged",
-        ]:
-            if required_key not in bep:
-                raise ValueError(
-                    f"Missing required key {required_key} "
-                    f"in BEP {bep['number']}"
-                )
+        # the dates may be missing or empty: a BEP without them is not drawn
+        if "title" not in bep:
+            raise ValueError(
+                f"Missing required key title in BEP {bep['number']}"
+            )
 
 
 def plot_time_line(fig: go.Figure) -> type[go.Figure]:
