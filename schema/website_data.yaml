@@ -1,0 +1,385 @@
+---
+id: https://bids.neuroimaging.io/schema/website_data
+name: bids_website_data
+title: Data files of the BIDS website
+description: >-
+    Model of the YAML files under `data/` from which pages of the BIDS
+    website are generated. `tools/ci/validate_data.py` validates every one
+    of those files against it, and fails for a file that no class describes.
+license: CC-BY-4.0
+prefixes:
+    linkml: https://w3id.org/linkml/
+    bidsweb: https://bids.neuroimaging.io/schema/website_data/
+default_prefix: bidsweb
+default_range: string
+imports:
+-   linkml:types
+
+types:
+    Url:
+        typeof: string
+        description: An http(s) or ftp URL, with no white space, double quote or angle bracket.
+        pattern: ^(https?|ftp)://[^\s"<>]+$
+    YearMonth:
+        typeof: string
+        description: A month, as YYYY-MM. Quote it in YAML.
+        pattern: ^\d{4}-(0[1-9]|1[0-2])$
+
+enums:
+    BepContent:
+        permissible_values:
+            raw:
+            derivative:
+            metadata:
+            file format:
+    AppStatus:
+        permissible_values:
+            active:
+            unmaintained:
+    AppDatasetType:
+        permissible_values:
+            raw:
+            derivative:
+    AppCi:
+        permissible_values:
+            gh:
+            circleci:
+            travis:
+            aws_codebuild:
+            none:
+    ToolStatus:
+        permissible_values:
+            active:
+            archived:
+    WorkingGroupStatus:
+        permissible_values:
+            active:
+            dissolved:
+    PeopleGroupName:
+        permissible_values:
+            advisory:
+            maintainers:
+            past_maintainers:
+            steering:
+            past_steering:
+
+classes:
+
+    # data/grants.yml
+    Grant:
+        description: A source of support, one row of the acknowledgments table.
+        attributes:
+            source:
+                description: Funder and award number, as shown in the table.
+                required: true
+            url:
+                description: Page of the award or, failing that, of the funder.
+                range: Url
+            contribution:
+                description: What the support went to; Markdown.
+
+    # data/datasets.yml
+    DatasetSource:
+        description: A place to find BIDS datasets.
+        attributes:
+            name:
+                required: true
+            url:
+                range: Url
+                required: true
+            description:
+                required: true
+
+    # data/working_groups.yml
+    WorkingGroup:
+        attributes:
+            title:
+                required: true
+            goal:
+                required: true
+            open_letter:
+                range: Url
+            communication_channel:
+            url:
+                range: Url
+            chairs:
+                range: Chair
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            status:
+                range: WorkingGroupStatus
+                required: true
+            outcome:
+                description: What came out of a dissolved group; Markdown.
+    Chair:
+        attributes:
+            name:
+                required: true
+            email:
+                pattern: ^\S+@\S+\.\S+$
+
+    # data/people/*.yml
+    PeopleGroup:
+        description: A group of people shown as a table of portraits.
+        attributes:
+            group:
+                range: PeopleGroupName
+                required: true
+            members:
+                range: Member
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+    Member:
+        attributes:
+            name:
+                required: true
+            git:
+                description: GitHub user name.
+                required: true
+                pattern: ^[A-Za-z0-9-]+$
+            picture:
+                description: Portrait to show instead of the GitHub avatar.
+                range: Url
+            other_beps:
+                description: BEPs the person leads beyond the one that seats them.
+                multivalued: true
+                pattern: ^BEP\d{3}$
+
+    # data/beps/*.yml
+    CffPerson:
+        description: A person, named as in the specification's CITATION.cff.
+        attributes:
+            # The key in the files is the alias. Only a JSON Schema generated with
+            # `preserve_names` uses it: plain `linkml-validate` expects given_names.
+            given_names:
+                alias: given-names
+                required: true
+            family_names:
+                alias: family-names
+                required: true
+            email:
+                description: Contact for a lead who is not in CITATION.cff.
+                pattern: ^\S+@\S+\.\S+$
+    NamedPerson:
+        attributes:
+            name:
+                required: true
+    BepBase:
+        abstract: true
+        attributes:
+            number:
+                description: Three digits; quote it in YAML.
+                required: true
+                pattern: ^\d{3}$
+            title:
+                required: true
+            content:
+                range: BepContent
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            google_doc_created:
+                range: YearMonth
+            pull_request_created:
+                range: YearMonth
+            pull_request_merged:
+                range: YearMonth
+    Bep:
+        is_a: BepBase
+        description: A BEP under development (data/beps/beps.yml).
+        # tools/build/generate_bep_pages.py needs one of the two
+        any_of:
+        -   slot_conditions:
+                google_doc:
+                    required: true
+        -   slot_conditions:
+                pull_request:
+                    required: true
+        attributes:
+            display:
+                description: Short name.
+            google_doc:
+                range: Url
+            communication_channel:
+                range: Url
+            leads:
+                range: CffPerson
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            former_leads:
+                range: CffPerson
+                multivalued: true
+            bids_maintainers:
+                range: CffPerson
+                multivalued: true
+            status:
+                description: Notes on where the BEP stands; Markdown.
+                multivalued: true
+            blocking:
+                description: What holds the BEP up; Markdown.
+                multivalued: true
+            pull_request:
+                range: Url
+            html_preview:
+                range: Url
+            current_repository:
+                range: Url
+            current_preprint:
+                range: Url
+            current_preprint_editable:
+                range: Url
+            author_list:
+                range: Url
+    CompletedBep:
+        is_a: BepBase
+        description: A BEP merged into the specification (data/beps/beps_completed.yml).
+        attributes:
+            display:
+                description: Short name; the title is used without one.
+            link:
+                description: Where the specification now covers it.
+                range: Url
+                required: true
+            leads:
+                range: CffPerson
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            former_leads:
+                range: CffPerson
+                multivalued: true
+        slot_usage:
+            google_doc_created:
+                required: true
+            pull_request_merged:
+                required: true
+    OtherBep:
+        is_a: BepBase
+        description: A BEP that was merged elsewhere or dropped (data/beps/beps_other.yml).
+        attributes:
+            link:
+                range: Url
+                required: true
+            leads:
+                range: NamedPerson
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            status:
+                description: What became of it; Markdown.
+                multivalued: true
+                required: true
+
+    # data/tools/*.yml
+    Distribution:
+        description: Where a tool can be installed from.
+        rules:
+        -   description: >-
+                A `url` key is needed, as the table of converters builds a badge or a link from it; except for github-releases, which uses repo_url.
+            preconditions:
+                none_of:
+                -   slot_conditions:
+                        name:
+                            equals_string: github-releases
+            postconditions:
+                slot_conditions:
+                    url:
+                        required: true
+        attributes:
+            name:
+                description: >-
+                    pypi, conda-forge, dockerhub and github-releases get a badge in the table of converters; any other name is shown as a link.
+                required: true
+            url:
+                range: Url
+    Converter:
+        description: A tool that converts data to BIDS (data/tools/converters.yml).
+        attributes:
+            name:
+                required: true
+            repo_url:
+                range: Url
+                required: true
+            status:
+                range: ToolStatus
+                required: true
+            data_types:
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+            expected_input:
+                multivalued: true
+            language:
+                multivalued: true
+            comment:
+            license:
+                description: SPDX identifier.
+            distribution:
+                range: Distribution
+                multivalued: true
+            documentation:
+                range: Url
+            GUI:
+                range: boolean
+            article:
+                range: Url
+    Tool:
+        description: A tool that works with BIDS datasets (data/tools/tools.yml).
+        attributes:
+            name:
+                required: true
+            description:
+                required: true
+            category:
+            repo_url:
+                range: Url
+            url:
+                range: Url
+            documentation:
+                range: Url
+            language:
+                multivalued: true
+            distribution:
+                range: Distribution
+                multivalued: true
+    AppList:
+        description: The whole of data/tools/apps.yml.
+        attributes:
+            apps:
+                range: App
+                multivalued: true
+                required: true
+                minimum_cardinality: 1
+    App:
+        description: A BIDS App.
+        attributes:
+            gh:
+                description: GitHub repository, as owner/name.
+                required: true
+                pattern: ^[\w.-]+/[\w.-]+$
+            status:
+                range: AppStatus
+                required: true
+            dh:
+                description: Docker Hub image, as owner/name.
+                pattern: ^[\w.-]+/[\w.-]+$
+            ghcr:
+                description: GitHub Container Registry image, as owner/name or owner/repository/name.
+                pattern: ^[\w.-]+(/[\w.-]+)+$
+            ds_type:
+                range: AppDatasetType
+                multivalued: true
+            datatype:
+                multivalued: true
+            description:
+            comment:
+            branch:
+            ci:
+                range: AppCi
+            workflow:
+                description: Name of the GitHub workflow whose badge to show.
+            badge:
+                range: Url
