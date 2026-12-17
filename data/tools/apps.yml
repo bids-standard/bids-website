@@ -100,7 +100,7 @@ apps:
     dh: arovai/cvrmap
     ds_type:
     -   raw
-    -   derivatives
+    -   derivative
     datatype:
     -   anat
     -   func
@@ -278,7 +278,7 @@ apps:
     status: unmaintained
     dh: bids/fibredensityandcrosssection
     ds_type:
-    -   mri
+    -   raw
     datatype:
     -   dmri
     description:
