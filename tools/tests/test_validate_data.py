@@ -28,6 +28,15 @@ def problems(tmp_path, schema, file, text):
     return validate_data.validate_file(file, schema, tmp_path)
 
 
+def test_datatypes_are_those_of_the_specification(schema):
+    datatypes = ROOT / "specification/src/schema/objects/datatypes.yaml"
+    if not datatypes.exists():
+        pytest.skip("the specification submodule is not checked out")
+    assert set(schema["$defs"]["Datatype"]["enum"]) == set(
+        validate_data.yaml.load(datatypes.read_text())
+    )
+
+
 def test_every_data_file_has_a_model():
     assert set(validate_data.data_files()) == set(validate_data.TARGETS)
 

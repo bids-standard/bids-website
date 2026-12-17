@@ -280,7 +280,7 @@ apps:
     ds_type:
     -   raw
     datatype:
-    -   dmri
+    -   dwi
     description:
 
 -   gh: bids-apps/niak
@@ -648,8 +648,8 @@ apps:
     -   raw
     datatype:
     -   anat
-    -   bold
+    -   func
     -   dwi
-    -   asl
+    -   perf
     -   fmap
     description: a BIDS app to apply gradunwarp B1-inhomogeneity correction

@@ -32,6 +32,26 @@ enums:
             derivative:
             metadata:
             file format:
+    # the datatypes of the specification (specification/src/schema/objects/datatypes.yaml);
+    # tools/tests/test_validate_data.py checks that the two lists agree
+    Datatype:
+        permissible_values:
+            anat:
+            beh:
+            dwi:
+            eeg:
+            emg:
+            fmap:
+            func:
+            ieeg:
+            meg:
+            micr:
+            motion:
+            mrs:
+            perf:
+            pet:
+            phenotype:
+            nirs:
     AppStatus:
         permissible_values:
             active:
@@ -373,6 +393,7 @@ classes:
                 range: AppDatasetType
                 multivalued: true
             datatype:
+                range: Datatype
                 multivalued: true
             description:
             comment:
