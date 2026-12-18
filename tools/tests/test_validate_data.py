@@ -33,6 +33,29 @@ def test_enums_agree_with_pages_and_specification(schema):
     assert validate_data.check_enums(schema) == []
 
 
+def test_dataset_type_unknown_to_the_specification_is_reported(
+    tmp_path, schema
+):
+    objects = "specification/src/schema/objects"
+    if not (ROOT / objects).exists():
+        pytest.skip("the specification submodule is not checked out")
+    for file in (
+        "docs/tools/others.md",
+        "docs/tools/converters.md",
+        "data/tools/converters.yml",
+        f"{objects}/datatypes.yaml",
+        f"{objects}/enums.yaml",
+    ):
+        (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / file, tmp_path / file)
+    (tmp_path / objects / "metadata.yaml").write_text(
+        "DatasetType:\n  enum:\n  - $ref: objects.enums.raw.value\n"
+    )
+    messages = validate_data.check_enums(schema, tmp_path)
+    assert len(messages) == 1
+    assert "AppDatasetType 'derivative'" in messages[0]
+
+
 def test_tool_category_without_a_table_is_reported(tmp_path, schema):
     for file in ("docs/tools/converters.md", "data/tools/converters.yml"):
         (tmp_path / file).parent.mkdir(parents=True, exist_ok=True)
