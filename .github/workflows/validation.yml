@@ -70,9 +70,9 @@ jobs:
             run: python validate_apps.py
             working-directory: tools/ci
 
-    # compare the datatypes in schema/website_data.yaml with the specification submodule,
+    # compare the lists of values in schema/website_data.yaml with the specification submodule,
     # which the pre-commit hook skips where the submodule is not checked out
-    datatypes:
+    specification:
         runs-on: ubuntu-latest
         steps:
         -   uses: actions/checkout@v7
@@ -85,5 +85,5 @@ jobs:
             run: python -m pip install linkml ruamel.yaml
         -   name: Validate data files and the lists of values of the schema
             run: |
-                test -f specification/src/schema/objects/datatypes.yaml
+                test -d specification/src/schema/objects
                 python tools/ci/validate_data.py
