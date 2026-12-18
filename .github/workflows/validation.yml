@@ -69,3 +69,21 @@ jobs:
         -   name: Check bep lead metadata
             run: python validate_apps.py
             working-directory: tools/ci
+
+    # compare the datatypes in schema/website_data.yaml with the specification submodule,
+    # which the pre-commit hook skips where the submodule is not checked out
+    datatypes:
+        runs-on: ubuntu-latest
+        steps:
+        -   uses: actions/checkout@v7
+        -   name: Get the specification
+            run: git submodule update --init --depth 1 specification
+        -   uses: actions/setup-python@v6
+            with:
+                python-version: 3.12
+        -   name: Install dependencies
+            run: python -m pip install linkml ruamel.yaml
+        -   name: Validate data files and the lists of values of the schema
+            run: |
+                test -f specification/src/schema/objects/datatypes.yaml
+                python tools/ci/validate_data.py
