@@ -7,6 +7,6 @@
 {% endif %}
 {% for group in include %}
 {% if group.status == status %}
-| [{{ group.title }}]({{ group.url }}) | {{ group.goal }} | {% for person in group.chairs %} {% if person.email %} [{{ person.name }}](mailto:{{ person.email }}) {% else %} {{ person.name }} {% endif %}<br>{% endfor %}  | {% if status == "dissolved" %} {{ group.outcome }} {% else %} {{ group.communication_channel }} {% endif %} |
+| {% if group.url %}[{{ group.title }}]({{ group.url }}){% else %}{{ group.title }}{% endif %} | {{ group.goal }} | {% for person in group.chairs %} {% if person.email %} [{{ person.name }}](mailto:{{ person.email }}) {% else %} {{ person.name }} {% endif %}<br>{% endfor %}  | {% if status == "dissolved" %} {{ group.outcome }} {% else %} {{ group.communication_channel }} {% endif %} |
 {% endif %}
 {% endfor %}
