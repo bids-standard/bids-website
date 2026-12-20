@@ -156,3 +156,21 @@ def test_distribution_needs_a_url_key(tmp_path, schema, name, url, valid):
     assert (messages == []) is valid
     if not valid:
         assert any("url" in m for m in messages)
+
+
+APP = """\
+apps:
+-   gh: owner/app
+    status: active
+    ci: gh
+{extra}"""
+
+
+def test_app_with_github_ci_needs_a_workflow(tmp_path, schema):
+    assert problems(tmp_path, schema, "tools/apps.yml", APP.format(extra=""))
+    assert not problems(
+        tmp_path,
+        schema,
+        "tools/apps.yml",
+        APP.format(extra="    workflow: test\n"),
+    )
