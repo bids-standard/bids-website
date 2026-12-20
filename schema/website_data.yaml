@@ -405,6 +405,17 @@ classes:
                 minimum_cardinality: 1
     App:
         description: A BIDS App.
+        rules:
+        -   description: >-
+                A `workflow` key is needed with `ci: gh`, as the table of apps builds the badge URL from it.
+            preconditions:
+                slot_conditions:
+                    ci:
+                        equals_string: gh
+            postconditions:
+                slot_conditions:
+                    workflow:
+                        required: true
         attributes:
             gh:
                 description: GitHub repository, as owner/name.
