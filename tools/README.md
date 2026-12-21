@@ -11,6 +11,10 @@ pip install --editable tools[dev]
 ```
 The editable install is required to be able to use relative path to the `/data` folder.
 
+## Compare Previous Versions of Pages
+
+Pages generated from markdown may support versioning via iso formatted date tags; the governance and BEP process pages are two such examples.  Adding the comparator code to the page and then tagging the commit(s) that one wishes to track changes on via the render website will enable the display of a rendered diff.  For more details see [build/page-versions-guide.md](build/page-versions-guide.md).
+
 ## Update the Gantt chart of completed BEPs
 
 There are two ways of creating Gantt charts for a BIDS timeline.
