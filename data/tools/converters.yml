@@ -745,3 +745,30 @@
         utilities with a tutorial for semi-automatic conversion of
         SNIRF files into a BIDS-compliant structure. (see the <a href='https://doc.ibs.tu-berlin.de/cedalion/doc/dev/examples/getting_started_io/14_snirf2bids.html'>tutorial</a>)
     license: MIT
+
+-   name: sEEGma
+    repo_url: https://gitlab.com/seegma/seegma
+    status: active
+    data_types:
+    -   iEEG
+    -   sEEG
+    expected_input:
+    -   Micromed (.TRC)
+    -   BCI2000 (.dat)
+    -   EDF
+    -   BrainVision
+    -   Neuralynx
+    -   FIF
+    language:
+    -   Python
+    documentation: https://seegma.gitlab.io/seegma/
+    distribution:
+    -   name: pypi
+        url: https://pypi.org/project/seegma
+    comment: |
+        sEEGma (sEEG Mapping and Analysis) localises the electrode contacts
+        from the post-implantation CT and the MRI, converts each stereo-EEG or ECoG
+        recording into an iEEG-BIDS dataset with its electrode positions and events,
+        and writes its preprocessing outputs as BIDS derivatives.
+    GUI: false
+    license: MIT AND BSD-3-Clause AND CC-BY-4.0
