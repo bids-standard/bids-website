@@ -1,4 +1,6 @@
 ---
+# Move the record of a merged BEP to beps_completed.yml, of a closed one to beps_other.yml.
+#
 # template
 # - number:
 #   title:
