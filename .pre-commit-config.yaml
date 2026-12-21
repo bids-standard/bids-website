@@ -70,6 +70,17 @@ repos:
         -   --show-fixes
         -   --unsafe-fixes
     -   id: ruff-format
+-   repo: local
+    hooks:
+    -   id: validate-data
+        name: data files follow schema/website_data.yaml
+        entry: python tools/ci/validate_data.py
+        language: python
+        additional_dependencies:
+        -   linkml>=1.9
+        -   ruamel.yaml
+        files: ^(data/.*\.ya?ml|docs/tools/(others|converters)\.md|schema/website_data\.yaml|tools/ci/validate_data\.py|specification)$
+        pass_filenames: false
 ci:
     autoupdate_commit_msg: 'chore: update pre-commit hooks'
     autoupdate_schedule: quarterly

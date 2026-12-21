@@ -249,6 +249,7 @@ extra_javascript:
   - https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js
   - javascripts/tablesort.js
   - javascripts/page-versions.js
+  - javascripts/bep_dashboard.js
 
 extra_css:
   - stylesheets/extra.css

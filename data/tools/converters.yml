@@ -4,7 +4,7 @@
 #       repo_url: URL to repo
 #       status: active
 #       data_types:
-#        - MRI, EEG, MEG, iEEG, events, physio
+#        - MRI, EEG, MEG, iEEG, events, physiological
 #       expected_input:
 #       -  DICOM, PAR/REC, tsv
 #       distribution:
@@ -98,7 +98,7 @@
         supports multiple source data formats with plugins (e.g. employing dcm2niix,
         spec2nii or nibabel) and allows customization of the prior knowledge about your
         data (allowing for fully automatic CLI data conversion if you like).
-    GUI: yes
+    GUI: true
     license: GPL-3.0
 
 -   name: BIDSconvertR
@@ -127,7 +127,7 @@
     -   MRI
     -   EEG
     -   MEG
-    -   physio
+    -   physiological
     expected_input:
     -   DICOM
     -   ???
@@ -157,7 +157,7 @@
     repo_url: https://github.com/bids-standard/bidsutils/tree/master/BIDSto3col
     status: active
     data_types:
-    -   TSV
+    -   BIDS
     expected_input:
     -   BIDS
     language:
@@ -203,7 +203,7 @@
     -   Bruker MRI scanner data
     language:
     -   Python
-    GUI: yes
+    GUI: true
     comment: For a preclinical Bruker MRI scanner
     license: GPL-3.0
 
@@ -382,7 +382,7 @@
     language:
     -   objective C
     comment: Horos plugin for BIDS output.
-    GUI: yes
+    GUI: true
     license: GPL-3.0
 
 -   name: MNE-BIDS
@@ -392,7 +392,7 @@
     -   MEG
     -   EEG
     -   iEEG
-    -   NIRS
+    -   fNIRS
     expected_input:
     -   raw MEG for BIDS conversion
     -   raw EEG for BIDS conversion

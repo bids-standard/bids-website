@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import ruamel.yaml
@@ -24,12 +25,14 @@ def return_jinja_env() -> Environment:
     )
 
 
-def generate_converter_table(file: str, data_type: str) -> str:
+def generate_converter_table(file: str, data_type: str | list[str]) -> str:
+    """List the active converters of any of the data types."""
     input_file = WEBSITE_DATA_DIR / "tools" / file
     content = yaml.load(input_file)
     env = return_jinja_env()
     template = env.get_template("converters_table_md.jinja")
-    return template.render(include=content, data_type=data_type)
+    data_types = [data_type] if isinstance(data_type, str) else data_type
+    return template.render(include=content, data_types=data_types)
 
 
 def generate_tools_table(file: str, category=None) -> str:
@@ -48,14 +51,30 @@ def generate_members_table(file: str) -> str:
     return template.render(include=content[0])
 
 
+#: Activity feed rendered by `bids-schema render bep-dashboard`.
+#: Override with the BEP_DASHBOARD_URL environment variable (e.g. to test
+#: against a local copy or an unmerged bids-schema branch).
+BEP_DASHBOARD_URL = os.environ.get(
+    "BEP_DASHBOARD_URL",
+    "https://raw.githubusercontent.com/bids-standard/bids-schema/main/BEPs/dashboard.json",
+)
+
+
 def generate_beps_table(file: str, bep_type: str | None = None) -> str:
     input_file = WEBSITE_DATA_DIR / "beps" / file
     content = yaml.load(input_file)
     if bep_type == "draft":
-        content = [x for x in content if x["pull_request_created"] is None]
-    elif bep_type == "proposed":
-        content = [x for x in content if x["pull_request_created"] is not None]
+        content = [x for x in content if x.get("pull_request_created") is None]
+    elif bep_type in ("proposed", "activity"):
+        content = [
+            x for x in content if x.get("pull_request_created") is not None
+        ]
     env = return_jinja_env()
+    if bep_type == "activity":
+        template = env.get_template("beps_activity_table_md.jinja")
+        return template.render(
+            include=content, dashboard_url=BEP_DASHBOARD_URL, fresh_days=30
+        )
     template = env.get_template("beps_table_md.jinja")
     return template.render(include=content, bep_type=bep_type)
 

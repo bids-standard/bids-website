@@ -100,7 +100,7 @@ apps:
     dh: arovai/cvrmap
     ds_type:
     -   raw
-    -   derivatives
+    -   derivative
     datatype:
     -   anat
     -   func
@@ -278,9 +278,9 @@ apps:
     status: unmaintained
     dh: bids/fibredensityandcrosssection
     ds_type:
-    -   mri
+    -   raw
     datatype:
-    -   dmri
+    -   dwi
     description:
 
 -   gh: bids-apps/niak
@@ -648,8 +648,8 @@ apps:
     -   raw
     datatype:
     -   anat
-    -   bold
+    -   func
     -   dwi
-    -   asl
+    -   perf
     -   fmap
     description: a BIDS app to apply gradunwarp B1-inhomogeneity correction

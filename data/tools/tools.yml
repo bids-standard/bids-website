@@ -27,7 +27,7 @@
     repo_url: https://bids-flux-docs.readthedocs.io
     language:
     -   N/A
-    category: data management
+    category:
     description: A scalable FAIR data management platform tailored for multi-site neuroimaging research
 
 -   name: BIDSHandler
@@ -113,7 +113,7 @@
     documentation: https://github.com/HALFpipe/HALFpipe?tab=readme-ov-file#getting-started
     language:
     -   Python
-    category: preprocessing and analysis
+    category: analysis
     description: wrapper for fmriprep and commong resting-stat and statistical analysis for fMRI
     distribution:
     -   name: dockerhub
@@ -166,13 +166,17 @@
     category: analysis
     distribution:
     -   name: dockerhub
-        url:
-        -   https://hub.docker.com/r/garikoitz/prfsynth
-        -   https://hub.docker.com/r/garikoitz/prfanalyze-vista
-        -   https://hub.docker.com/r/garikoitz/prfanalyze-afni
-        -   https://hub.docker.com/r/garikoitz/prfanalyze-aprf
-        -   https://hub.docker.com/r/garikoitz/prfanalyze-popeye
-        -   https://hub.docker.com/r/garikoitz/prfreport
+        url: https://hub.docker.com/r/garikoitz/prfsynth
+    -   name: dockerhub
+        url: https://hub.docker.com/r/garikoitz/prfanalyze-vista
+    -   name: dockerhub
+        url: https://hub.docker.com/r/garikoitz/prfanalyze-afni
+    -   name: dockerhub
+        url: https://hub.docker.com/r/garikoitz/prfanalyze-aprf
+    -   name: dockerhub
+        url: https://hub.docker.com/r/garikoitz/prfanalyze-popeye
+    -   name: dockerhub
+        url: https://hub.docker.com/r/garikoitz/prfreport
 
 -   name: PyBIDS
     repo_url: https://github.com/bids-standard/pybids

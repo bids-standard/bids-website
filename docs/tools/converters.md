@@ -25,7 +25,7 @@ Converters for processing PET data.
 
 Converters for processing EEG, MEEG, and/or iEEG data.
 
-{{ MACROS___generate_converter_table(file="converters.yml", data_type="EEG") }}
+{{ MACROS___generate_converter_table(file="converters.yml", data_type=["EEG", "MEG", "iEEG"]) }}
 
 ## fNIRS Converters
 
