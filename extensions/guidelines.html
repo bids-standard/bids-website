@@ -59,6 +59,8 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
+      <link rel="stylesheet" href="../stylesheets/page-versions.css">
+    
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -2383,20 +2385,18 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
+
+
     
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
+
+
+    <details class="page-toc" open>
+        <summary>Table of contents</summary>
+        <nav class="md-nav md-nav--secondary"
+             aria-label="Table of contents">
+            <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+                
+                    <li class="md-nav__item">
   <a href="#generic-guidelines" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2489,8 +2489,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#make-use-of-the-the-bids-schema" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2528,8 +2528,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#common-pitfalls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2589,8 +2589,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#specific-guidelines" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2617,10 +2617,11 @@
     </nav>
   
 </li>
-      
-    </ul>
-  
-</nav>
+                
+            </ul>
+        </nav>
+    </details>
+
       
     </li>
   
@@ -4771,20 +4772,18 @@
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
+
+
     
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
+
+
+    <details class="page-toc" open>
+        <summary>Table of contents</summary>
+        <nav class="md-nav md-nav--secondary"
+             aria-label="Table of contents">
+            <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+                
+                    <li class="md-nav__item">
   <a href="#generic-guidelines" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4877,8 +4876,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#make-use-of-the-the-bids-schema" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4916,8 +4915,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#common-pitfalls" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4977,8 +4976,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+                
+                    <li class="md-nav__item">
   <a href="#specific-guidelines" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5005,10 +5004,11 @@
     </nav>
   
 </li>
-      
-    </ul>
-  
-</nav>
+                
+            </ul>
+        </nav>
+    </details>
+
                   </div>
                 </div>
               </div>
@@ -5543,6 +5543,8 @@ Following the example of <code>BEP 23</code>, it has adopted the proposal.</p>
         <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
       
         <script src="../javascripts/tablesort.js"></script>
+      
+        <script src="../javascripts/page-versions.js"></script>
       
         <script src="../javascripts/bep_dashboard.js"></script>
       
