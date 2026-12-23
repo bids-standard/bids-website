@@ -1,8 +1,19 @@
 ---
+# When a BEP is merged, move its record here from beps.yml:
+# its page and its /bepNNN link stay, and state what became of the BEP.
+# Drop the keys that only a BEP under development has (status, blocking, ...).
+# Until the release, leave out bids_version and use /en/latest/ in the link.
+#
 # template
 # - number:
 #   title:
 #   link:
+#   bids_version: # release of the specification that first had it
+#   google_doc:
+#   pull_request:
+#   publications:
+#     - title:
+#       url:
 #   leads:
 #     - name:
 #   content:
@@ -12,6 +23,11 @@
     title: Quantitative MRI
     display: qMRI
     link: https://bids-specification.readthedocs.io/en/stable/appendices/qmri.html
+    bids_version: 1.5.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/690
+    publications:
+    -   title: 'qMRI-BIDS: An extension to the brain imaging data structure for quantitative magnetic resonance imaging data'
+        url: https://doi.org/10.1038/s41597-022-01571-4
     leads:
     -   given-names: Gilles
         family-names: de Hollander
@@ -42,6 +58,8 @@
     title: Common Derivatives
     display: Common Der
     link: https://bids-specification.readthedocs.io/en/stable/derivatives/introduction.html
+    bids_version: 1.4.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/265
     leads:
     -   given-names: Christopher J.
         family-names: Markiewicz
@@ -58,6 +76,11 @@
     title: Arterial Spin Labeling
     display: ASL
     link: https://bids-specification.readthedocs.io/en/stable/appendices/arterial-spin-labeling.html
+    bids_version: 1.5.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/669
+    publications:
+    -   title: ASL-BIDS, the brain imaging data structure extension for arterial spin labeling
+        url: https://doi.org/10.1038/s41597-022-01615-9
     leads:
     -   given-names: Henk
         family-names: Mutsaerts
@@ -77,6 +100,11 @@
     title: Electroencephalography
     display: EEG
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electroencephalography.html
+    bids_version: 1.2.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/108
+    publications:
+    -   title: EEG-BIDS, an extension to the brain imaging data structure for electroencephalography
+        url: https://doi.org/10.1038/s41597-019-0104-8
     leads:
     -   given-names: Cyril
         family-names: Pernet
@@ -94,6 +122,7 @@
     title: Hierarchical Event Descriptor Tags
     display: HED
     link: https://bids-specification.readthedocs.io/en/stable/appendices/hed.html
+    bids_version: 1.1.0
     leads:
     -   given-names: Chris J.
         family-names: Gorgolewski
@@ -107,6 +136,10 @@
     title: Magnetoencephalography
     display: MEG
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetoencephalography.html
+    bids_version: 1.1.0
+    publications:
+    -   title: MEG-BIDS, the brain imaging data structure extended to magnetoencephalography
+        url: https://doi.org/10.1038/sdata.2018.110
     leads:
     -   given-names: Julia
         family-names: Guiomar Niso Galán
@@ -120,6 +153,13 @@
     title: Positron Emission Tomography
     display: PET
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/positron-emission-tomography.html
+    bids_version: 1.6.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/633
+    publications:
+    -   title: PET-BIDS, an extension to the brain imaging data structure for positron emission tomography
+        url: https://doi.org/10.1038/s41597-022-01164-1
+    -   title: 'Guidelines for the content and format of PET brain data in publications and archives: A consensus paper'
+        url: https://doi.org/10.1177/0271678X20905433
     leads:
     -   given-names: Melanie
         family-names: Ganz-Benjaminsen
@@ -133,6 +173,11 @@
     title: intracranial Electroencephalography
     display: iEEG
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/intracranial-electroencephalography.html
+    bids_version: 1.2.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/108
+    publications:
+    -   title: iEEG-BIDS, extending the Brain Imaging Data Structure specification to human intracranial electrophysiology
+        url: https://doi.org/10.1038/s41597-019-0105-7
     leads:
     -   given-names: Chris
         family-names: Holdgraf
@@ -148,6 +193,11 @@
     title: Genetic information
     display: Genetic
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/genetic-descriptor.html
+    bids_version: 1.3.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/395
+    publications:
+    -   title: 'The genetics-BIDS extension: Easing the search for genetic data associated with human brain imaging'
+        url: https://doi.org/10.1093/gigascience/giaa104
     leads:
     -   given-names: Cyril
         family-names: Pernet
@@ -165,6 +215,8 @@
     title: Eye Tracking including Gaze Position and Pupil Size
     display: Eye Tracking
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/physiological-recordings.html#eye-tracking
+    bids_version: 1.11.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/1128
     content:
     -   raw
     leads:
@@ -180,6 +232,11 @@
     title: Magnetic Resonance Spectroscopy
     display: MRS
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetic-resonance-spectroscopy.html
+    bids_version: 1.10.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/1377
+    publications:
+    -   title: MRS-BIDS, an extension to the Brain Imaging Data Structure for magnetic resonance spectroscopy
+        url: https://doi.org/10.1038/s41597-025-05543-2
     content:
     -   raw
     leads:
@@ -212,6 +269,11 @@
     title: Virtual and physical motion data
     display: motion
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/motion.html
+    bids_version: 1.9.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/981
+    publications:
+    -   title: 'Motion-BIDS: an extension to the brain imaging data structure to organize motion data for reproducible research'
+        url: https://doi.org/10.1038/s41597-024-03559-8
     leads:
     -   given-names: Sein
         family-names: Jeung
@@ -227,6 +289,11 @@
     title: Near Infrared Spectroscopy
     display: NIRS
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/near-infrared-spectroscopy.html
+    bids_version: 1.8.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/802
+    publications:
+    -   title: 'NIRS-BIDS: Brain Imaging Data Structure Extended to Near-Infrared Spectroscopy'
+        url: https://doi.org/10.1038/s41597-024-04136-9
     leads:
     -   given-names: Robert
         family-names: Luke
@@ -242,6 +309,11 @@
     title: Microscopy
     display: Microscopy
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/microscopy.html
+    bids_version: 1.7.0
+    pull_request: https://github.com/bids-standard/bids-specification/pull/881
+    publications:
+    -   title: 'Microscopy-BIDS: An Extension to the Brain Imaging Data Structure for Microscopy Data'
+        url: https://doi.org/10.3389/fnins.2022.871228
     leads:
     -   given-names: Marie-Hélène
         family-names: Bourget
@@ -257,6 +329,9 @@
     title: Atlases
     display: Atlases
     link: https://bids-specification.readthedocs.io/en/stable/derivatives/atlas.html
+    bids_version: 1.11.0
+    google_doc: https://docs.google.com/document/d/1RxW4cARr3-EiBEcXjLpSIVidvnUSHE7yJCUY91i5TfM/
+    pull_request: https://github.com/bids-standard/bids-specification/pull/1714
     content:
     -   derivative
     leads:
@@ -276,6 +351,9 @@
     title: Electromyography
     display: Electromyography (EMG)
     link: https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electromyography.html
+    bids_version: 1.11.0
+    google_doc: https://docs.google.com/document/d/1G5_Eu2OemcZXS9xOGINPA6SUTaZOml7LBmZCMnUhTXA/
+    pull_request: https://github.com/bids-standard/bids-specification/pull/1998
     content:
     -   raw
     leads:

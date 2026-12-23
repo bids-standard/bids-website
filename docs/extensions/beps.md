@@ -41,6 +41,8 @@ This is dynamic, and is grown and maintained at the discretion of a BEP Working 
 
 When an extension reaches maturity it is merged into the main body of the specification.
 Below is a table of BEPs that have been merged.
+The page of each BEP tells in which release of BIDS it came out,
+and links to what it became and to its publications.
 
 The references of the final publication for those BEPs
 can be found in the BIDS [specification](https://bids-specification.readthedocs.io/en/latest/01-introduction.html#datatype-specific-publications).
