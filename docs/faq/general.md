@@ -20,6 +20,9 @@ The same subject can have another session (CCC) with raw fMRI data in BIDS:
 /sub-AAA/ses-CCC/func/sub-AAA_ses-CCC_task-rest_bold.nii.gz
 ```
 
+For how BIDS relates to NWB and to other standards and archives,
+see [BIDS among other standards and archives](../standards/index.md#bids-among-other-standards-and-archives).
+
 ## How can I cite BIDS?
 
 See the specification website for the
