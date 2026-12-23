@@ -766,7 +766,7 @@
     -   name: pypi
         url: https://pypi.org/project/seegma
     comment: |
-        sEEGma (sEEG Mapping and Analysis) localises the electrode contacts
+        sEEGma (sEEG Mapping and Analysis) localizes the electrode contacts
         from the post-implantation CT and the MRI, converts each stereo-EEG or ECoG
         recording into an iEEG-BIDS dataset with its electrode positions and events,
         and writes its preprocessing outputs as BIDS derivatives.
