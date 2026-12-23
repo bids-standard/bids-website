@@ -504,3 +504,18 @@ p {
 .md-typeset span[data-bep][data-field="comments"] {
   white-space: nowrap;
 }
+
+/* A view of the NeuroSchema ecosystem graph (https://neuroschema.org/api-docs/#embed),
+   embedded on the standards and datasets pages. The embedded page fills its
+   frame, so the size is set here. */
+.md-typeset iframe.neuroschema-embed {
+  display: block;
+  width: 100%;
+  height: 520px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+}
+
+.md-typeset iframe.neuroschema-embed--short {
+  height: 400px;
+}
