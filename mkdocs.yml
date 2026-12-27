@@ -4,7 +4,7 @@ repo_url: https://github.com/bids-standard/bids-website/tree/main
 site_url: https://bids.neuroimaging.io/
 
 hooks:
-  # Auto-populate bep{NNN}.md redirects for BEPs listed in data/beps/beps.yml.
+  # Auto-populate bep{NNN}.md redirects for BEPs listed in data/beps/*.yml.
   # Manual entries in redirect_maps below always win.
   - tools/build/bep_redirects_hook.py
   - tools/build/page_versions_hook.py
@@ -30,33 +30,7 @@ plugins:
         "acknowledgments.md": "collaboration/acknowledgments.md"
         "benefits.md": "tools/index.md"
         "merch.md": "https://www.teepublic.com/user/bids"
-        # BEP shortcut redirects. Draft/proposed BEPs listed in
-        # data/beps/beps.yml get their bep{NNN}.md redirect added
-        # automatically by tools/build/bep_redirects_hook.py; only the
-        # curated ones (merged into the specification or external sites,
-        # and completed/other BEPs not tracked in beps.yml) live here.
-        "bep001.md" : "https://bids-specification.readthedocs.io/en/stable/appendices/qmri.html"
-        "bep002.md" : "https://bids-standard.github.io/stats-models/"
-        "bep003.md" : "https://bids-specification.readthedocs.io/en/stable/derivatives/introduction.html"
-        "bep005.md" : "https://bids-specification.readthedocs.io/en/stable/appendices/arterial-spin-labeling.html"
-        "bep006.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/electroencephalography.html"
-        "bep007.md" : "https://bids-specification.readthedocs.io/en/stable/appendices/hed.html"
-        "bep008.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetoencephalography.html"
-        "bep009.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/positron-emission-tomography.html"
-        "bep010.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/intracranial-electroencephalography.html"
-        "bep013.md" : "https://bids.neuroimaging.io/extensions/beps/bep_013.html"
-        "bep015.md" : "https://bids.neuroimaging.io/extensions/beps/bep_015.html"
-        "bep018.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/genetic-descriptor.html"
-        "bep019.md" : "https://bids.neuroimaging.io/extensions/beps/bep_019.html"
-        "bep020.md" : "https://bids.neuroimaging.io/extensions/beps/bep_020.html"
-        "bep022.md" : "https://bids-specification.readthedocs.io/en/stable/modality-specific-files/magnetic-resonance-spectroscopy.html"
-        "bep025.md" : "https://bids.neuroimaging.io/extensions/beps/bep_025.html"
-        "bep027.md" : "https://bids-standard.github.io/execution-spec/"
-        "bep029.md" : "https://bids.neuroimaging.io/extensions/beps/bep_029.html"
-        "bep030.md" : "https://bids.neuroimaging.io/extensions/beps/bep_030.html"
-        "bep031.md" : "https://bids.neuroimaging.io/extensions/beps/bep_031.html"
-        "bep038.md" : "https://bids.neuroimaging.io/extensions/beps/bep_038.html"
-        "bep042.md" : "https://bids.neuroimaging.io/extensions/beps/bep_042.html"
+        # The bep{NNN}.md redirects are added by tools/build/bep_redirects_hook.py.
 
 docs_dir: docs
 
