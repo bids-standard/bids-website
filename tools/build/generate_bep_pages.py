@@ -1,5 +1,7 @@
 """Generate a page for each BEP based on its metadata."""
 
+import csv
+
 import ruamel.yaml
 from bids_website.utils import root_dir
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -21,10 +23,10 @@ def return_jinja_env() -> Environment:
     )
 
 
-def generate_bep_page(bep: dict) -> str:
+def generate_bep_page(bep: dict, releases: dict[str, str]) -> None:
     env = return_jinja_env()
     template = env.get_template("bep_page_md.jinja")
-    content = template.render(bep=bep)
+    content = template.render(bep=bep, releases=releases)
     output_file = (
         root_dir() / "docs" / "extensions" / "beps" / f"bep_{bep['number']}.md"
     )
@@ -32,8 +34,15 @@ def generate_bep_page(bep: dict) -> str:
     output_file.write_text(content)
 
 
-BEPS = yaml.load(WEBSITE_DATA_DIR / "beps" / "beps.yml")
+# URL of each release of the specification that has one
+with (WEBSITE_DATA_DIR / "timeline.csv").open() as f:
+    RELEASES = {
+        row["name"]: row["url"]
+        for row in csv.DictReader(f)
+        if row["type"] == "release" and row["url"] != "n/a"
+    }
 
-for bep in BEPS:
-    assert "google_doc" in bep or "pull_request" in bep
-    generate_bep_page(bep)
+# merged and closed BEPs keep their page, so that it can be cited
+for file in sorted((WEBSITE_DATA_DIR / "beps").glob("*.yml")):
+    for bep in yaml.load(file):
+        generate_bep_page(bep, RELEASES)

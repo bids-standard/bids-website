@@ -214,6 +214,14 @@ classes:
         attributes:
             name:
                 required: true
+    Publication:
+        attributes:
+            title:
+                required: true
+            url:
+                description: Preferably the DOI, as https://doi.org/...
+                range: Url
+                required: true
     BepBase:
         abstract: true
         attributes:
@@ -228,6 +236,10 @@ classes:
                 multivalued: true
                 required: true
                 minimum_cardinality: 1
+            google_doc:
+                range: Url
+            pull_request:
+                range: Url
             google_doc_created:
                 range: YearMonth
             pull_request_created:
@@ -248,8 +260,6 @@ classes:
         attributes:
             display:
                 description: Short name.
-            google_doc:
-                range: Url
             communication_channel:
                 range: Url
             leads:
@@ -269,8 +279,6 @@ classes:
             blocking:
                 description: What holds the BEP up; Markdown.
                 multivalued: true
-            pull_request:
-                range: Url
             html_preview:
                 range: Url
             current_repository:
@@ -291,6 +299,13 @@ classes:
                 description: Where the specification now covers it.
                 range: Url
                 required: true
+            bids_version:
+                description: >-
+                    First release of the specification with the BEP; none if it is not released yet, or is published apart from the specification.
+                pattern: ^\d+\.\d+\.\d+$
+            publications:
+                range: Publication
+                multivalued: true
             leads:
                 range: CffPerson
                 multivalued: true

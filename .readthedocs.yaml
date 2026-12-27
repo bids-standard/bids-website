@@ -7,6 +7,11 @@ build:
         python: '3.14'
         nodejs: '26'
     jobs:
+        post_checkout:
+        -   |
+            if [ "$(git rev-parse --is-shallow-repository)" = true ]; then
+                git fetch --unshallow --no-recurse-submodules origin "$(git rev-parse HEAD)"
+            fi
         install:
         -   uv sync --frozen --cache-dir $READTHEDOCS_VIRTUALENV_PATH/../../uv_cache
         pre_build:

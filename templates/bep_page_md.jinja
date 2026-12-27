@@ -4,7 +4,28 @@ hide:
     - toc
 ---
 
-# BEP {{ bep.number }}: {% if bep.display %} {{ bep.display }} {% else %} {{ bep.title }} {% endif %}
+# BEP {{ bep.number }}: {{ bep.title }}
+
+{% if bep.link and bep.pull_request_merged %}
+
+!!! success "{% if "bids-specification" in bep.link %}Merged{% else %}Completed{% endif %}"
+
+{% if bep.bids_version in releases %}
+    This BEP was merged and released in [BIDS {{ bep.bids_version }}]({{ releases[bep.bids_version] }}).
+{% elif bep.bids_version %}
+    This BEP was merged and released in BIDS {{ bep.bids_version }}.
+{% elif "bids-specification" in bep.link %}
+    This BEP was merged, and is not in a release of BIDS yet.
+{% else %}
+    This BEP was completed as a specification of its own, apart from the main BIDS specification.
+{% endif %}
+    Its current version is at [{{ bep.link }}]({{ bep.link }}).
+{% elif bep.link %}
+
+!!! warning "Closed"
+
+    This BEP is no longer under development, see its [status](#status) and its [last draft]({{ bep.link }}).
+{% endif %}
 
 {% if bep.communication_channel %}
 !!! note
@@ -14,7 +35,9 @@ hide:
 
 {% if bep.pull_request %}
 **Pull request**: [{{ bep.pull_request }}]({{ bep.pull_request }} )
-{% else %}
+{% endif %}
+
+{% if bep.google_doc %}
 **Google doc**:  [{{ bep.google_doc }}]({{ bep.google_doc }} )
 {% endif %}
 
@@ -30,9 +53,25 @@ hide:
 {% if person.email %}
 -   [{{ person["given-names"] }} {{ person["family-names"] }}](mailto:{{ person.email }})
 {% else %}
--   {{ person["given-names"] }} {{ person["family-names"] }}
+-   {{ person.name or person["given-names"] ~ " " ~ person["family-names"] }}
 {% endif %}
 {% endfor %}
+
+{% if bep.former_leads %}
+## Former lead(s)
+
+{% for person in bep.former_leads %}
+-   {{ person["given-names"] }} {{ person["family-names"] }}
+{% endfor %}
+{% endif %}
+
+{% if bep.publications %}
+## Publication(s)
+
+{% for publication in bep.publications %}
+-   [{{ publication.title }}]({{ publication.url }})
+{% endfor %}
+{% endif %}
 
 {% if bep.status %}
 ## Status
@@ -58,6 +97,7 @@ hide:
 {% endfor %}
 {% endif %}
 
+{% if not bep.link %}
 ## Preview
 
 <iframe
@@ -73,3 +113,4 @@ hide:
     marginwidth="0">
 Loading…
 </iframe>
+{% endif %}

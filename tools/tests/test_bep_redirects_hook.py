@@ -34,8 +34,8 @@ def _make_config(redirect_maps: dict[str, str] | None) -> dict:
     return {"plugins": {"redirects": redirects_plugin}}
 
 
-def test_hook_injects_from_real_beps_yml() -> None:
-    """Every BEP in data/beps/beps.yml gets bep{NNN}.md + bep{NNN}/index.md."""
+def test_hook_injects_from_real_data() -> None:
+    """Every BEP, merged or closed too, gets both of its redirects."""
     hook = _load_hook()
     config = _make_config({"foo.md": "bar.md"})
 
@@ -43,7 +43,11 @@ def test_hook_injects_from_real_beps_yml() -> None:
 
     redirect_maps = config["plugins"]["redirects"].config["redirect_maps"]
     yaml = ruamel.yaml.YAML(typ="safe")
-    beps = yaml.load(hook._BEPS_YML)
+    beps = [
+        bep
+        for name in ("beps", "beps_completed", "beps_other")
+        for bep in yaml.load(hook._BEPS_DIR / f"{name}.yml")
+    ]
     for bep in beps:
         n = bep["number"]
         expected = f"extensions/beps/bep_{n}.md"
@@ -100,16 +104,15 @@ def test_hook_is_noop_without_redirects_plugin() -> None:
 def test_hook_uses_isolated_fixture(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """With a controlled beps.yml fixture only its numbers get injected."""
+    """With controlled data files only its numbers get injected."""
     hook = _load_hook()
-    fixture = tmp_path / "beps.yml"
-    fixture.write_text(
-        "- number: '100'\n"
-        "  google_doc: https://example.org/\n"
-        "- number: '200'\n"
-        "  pull_request: https://example.org/pr\n"
+    (tmp_path / "beps.yml").write_text(
+        "- number: '100'\n  google_doc: https://example.org/\n"
     )
-    monkeypatch.setattr(hook, "_BEPS_YML", fixture)
+    (tmp_path / "beps_completed.yml").write_text(
+        "- number: '200'\n  link: https://example.org/\n"
+    )
+    monkeypatch.setattr(hook, "_BEPS_DIR", tmp_path)
 
     config = _make_config({})
     hook.on_config(config)
