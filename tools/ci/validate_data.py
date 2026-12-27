@@ -145,13 +145,32 @@ def check_enums(schema: dict, root: Path = ROOT) -> list[str]:
         and not tables & set(c.get("data_types") or [])
     ]
 
-    # datatypes are those of the specification, if it is checked out
-    source = "specification/src/schema/objects/datatypes.yaml"
-    if (root / source).exists():
-        datatypes = set(yaml.load((root / source).read_text()))
-        messages += difference("Datatype", source, datatypes)
-    else:
-        print(f"{source} not found: datatypes not compared with it")
+    # values of the specification, if its submodule is checked out
+    objects = "specification/src/schema/objects"
+    if not (root / objects).exists():
+        print(f"{objects} not found: not compared with the specification")
+        return messages
+    source = f"{objects}/datatypes.yaml"
+    datatypes = set(yaml.load((root / source).read_text()))
+    messages += difference("Datatype", source, datatypes)
+    # the table of apps has a column for each of raw and derivative,
+    # so they only have to be values of DatasetType
+    source = f"{objects}/metadata.yaml"
+    enums = yaml.load((root / objects / "enums.yaml").read_text())
+    dataset_types = {
+        # "objects.enums.raw.value", or the value itself
+        enums[value["$ref"].split(".")[2]]["value"]
+        if isinstance(value, dict)
+        else value
+        for value in yaml.load((root / source).read_text())["DatasetType"][
+            "enum"
+        ]
+    }
+    messages += [
+        f"{SCHEMA.name}: AppDatasetType {value!r} is not a DatasetType "
+        f"of {source}: {sorted(dataset_types)}"
+        for value in sorted(enum("AppDatasetType") - dataset_types)
+    ]
     return messages
 
 

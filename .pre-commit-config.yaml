@@ -79,9 +79,12 @@ repos:
         additional_dependencies:
         -   linkml>=1.9
         -   ruamel.yaml
-        files: ^(data/.*\.ya?ml|docs/tools/(others|converters)\.md|schema/website_data\.yaml|tools/ci/validate_data\.py|specification)$
         pass_filenames: false
+        # also when only the specification submodule changed, which is no file to match
+        always_run: true
 ci:
+    # for the lists of values that tools/ci/validate_data.py compares with the specification
+    submodules: true
     autoupdate_commit_msg: 'chore: update pre-commit hooks'
     autoupdate_schedule: quarterly
     autofix_commit_msg: 'style: pre-commit fixes'

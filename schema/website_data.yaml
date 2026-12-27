@@ -84,6 +84,8 @@ enums:
         permissible_values:
             active:
             unmaintained:
+    # values of DatasetType in specification/src/schema/objects/metadata.yaml,
+    # which tools/ci/validate_data.py checks
     AppDatasetType:
         permissible_values:
             raw:
