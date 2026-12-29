@@ -18,7 +18,7 @@ def test_tool_last_commit_badge_only_for_github_and_gitlab():
     assert table.count("last-commit") == 2
 
 
-def test_converter_last_commit_badge_uses_the_repository_only():
+def test_converter_last_commit_badge_only_for_github_and_gitlab():
     template = return_jinja_env().get_template("converters_table_md.jinja")
     converters = [
         {
@@ -30,6 +30,7 @@ def test_converter_last_commit_badge_uses_the_repository_only():
         }
         for name, repo_url in (
             ("sub", "https://github.com/org/utils/tree/master/sub"),
+            ("gl", "https://gitlab.com/group/gl"),
             ("elsewhere", "https://example.org/conv"),
         )
     ]
@@ -37,4 +38,5 @@ def test_converter_last_commit_badge_uses_the_repository_only():
     table = template.render(include=converters, data_types=["mri"])
 
     assert "img.shields.io/github/last-commit/org/utils?" in table
-    assert table.count("last-commit") == 1
+    assert "img.shields.io/gitlab/last-commit/group/gl?" in table
+    assert table.count("last-commit") == 2

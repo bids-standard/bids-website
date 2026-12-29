@@ -370,7 +370,7 @@
     comment: |
         A flexible DICOM converter for organizing brain imaging data into
         structured directory layouts
-    license: Apache 2.0
+    license: Apache-2.0
 
 -   name: Horos (Osirix) export plugin
     repo_url: https://github.com/mslw/horos-bids-output
@@ -543,9 +543,9 @@
     -   Siemens PMU
     distribution:
     -   name: pypi
-        url: https://pypi.org/project/bidsphysio/
+        url: https://pypi.org/project/bidsphysio
     -   name: dockerhub
-        url: https://hub.docker.com/r/cbinyu/bidsphysio/
+        url: https://hub.docker.com/r/cbinyu/bidsphysio
     language:
     -   Python
     documentation:
