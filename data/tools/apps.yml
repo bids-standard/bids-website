@@ -543,6 +543,7 @@ apps:
     -   dwi
     description: Simulate BIDS MRI data and BIDS Derivatives for CI testing
     ci: gh
+    workflow: test
     branch: main
 
 -   gh: poldracklab/fitlins
@@ -626,6 +627,7 @@ apps:
         recipe (SCT, FSL, PAM50) with per-vertebral-level quality control.
     branch: main
     ci: gh
+    workflow: ci
 
 -   gh: UNFmontreal/skullduggery
     status: active
@@ -643,6 +645,7 @@ apps:
     status: active
     ghcr: khanlab/gradcorrect
     ci: gh
+    workflow: deploy_docker
     branch: master
     ds_type:
     -   raw
