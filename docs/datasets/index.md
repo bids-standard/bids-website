@@ -38,6 +38,20 @@ BIDS compliant data.
 resource for finding BIDS compliant datasets. The Neuroimaging Data Repository section provides
 access to public datasets such as the Autism Brain Imaging Data Exchange (ABIDE) dataset.
 
+??? info "Some archives that accept BIDS datasets, as a graph"
+
+    Archives that accept data in BIDS, and the dataset organization standards related to BIDS,
+    from the [ecosystem graph of NeuroSchema](https://neuroschema.org/ecosystem/?focus=bids).
+    Click an archive to see the source of its link to BIDS.
+    The list is NeuroSchema's, is still being verified and is not exhaustive:
+    it lacks some of the repositories named above.
+    See also [BIDS among other standards and archives](../standards/index.md#bids-among-other-standards-and-archives).
+
+    <iframe class="neuroschema-embed neuroschema-embed--short"
+            src="https://neuroschema.org/ecosystem/embed/?only=bids&amp;hideRows=data_standard,ontology_terminology,data_format,schema_language&amp;labelText=2&amp;headText=1.5"
+            title="Some archives that accept BIDS, in the NeuroSchema ecosystem graph"
+            loading="lazy"></iframe>
+
 ## Brainhack Western 2018 dataset
 
 These data, compiled at the Brainhack Western 2018 event can be used to test or create BIDS
